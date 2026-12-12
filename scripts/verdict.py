@@ -28,8 +28,12 @@ from __future__ import annotations
 
 import json
 import pathlib
+import sys
 import urllib.error
 import urllib.parse
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from engine import ENGINE  # noqa: E402
 
 READY = "ready"
 NITS = "nits"
@@ -66,10 +70,10 @@ NEAR_LIMIT = 0.75
 BIG_DIFF = 2000
 
 LABELS = {
-    READY: ("codex: ready", "0e8a16", "Codex review: ready to merge"),
-    NITS: ("codex: nits", "fbca04", "Codex review: mergeable, with nits"),
-    CHANGES: ("codex: changes-requested", "d93f0b", "Codex review: changes requested"),
-    BLOCKED: ("codex: blocked", "b60205", "Codex review: do not merge"),
+    READY: (f"{ENGINE}: ready", "0e8a16", f"{ENGINE.capitalize()} review: ready to merge"),
+    NITS: (f"{ENGINE}: nits", "fbca04", f"{ENGINE.capitalize()} review: mergeable, with nits"),
+    CHANGES: (f"{ENGINE}: changes-requested", "d93f0b", f"{ENGINE.capitalize()} review: changes requested"),
+    BLOCKED: (f"{ENGINE}: blocked", "b60205", f"{ENGINE.capitalize()} review: do not merge"),
 }
 
 EVENTS = ("COMMENT", "REQUEST_CHANGES")

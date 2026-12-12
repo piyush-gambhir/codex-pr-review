@@ -6,6 +6,9 @@ description: >-
 author: Piyush Gambhir
 
 inputs:
+  engine:
+    description: "Reviewer name that identifies this action's comments, state and labels, so reviewers on one PR do not collide. Only `codex` is supported in this version."
+    default: codex
   provider:
     description: "Where the model runs: `openai` (OpenAI API key) or `bedrock` (Amazon Bedrock via GitHub OIDC)."
     default: openai
@@ -247,6 +250,13 @@ outputs:
 runs:
   using: composite
   steps:
+    - name: Check the reviewer name
+      shell: bash
+      env:
+        ENGINE: ${{ inputs.engine }}
+      run: |
+        [ "$ENGINE" = "codex" ] || { echo "::error::engine '$ENGINE' is not supported: only codex is supported in this version."; exit 1; }
+
     - name: Resolve provider settings
       id: settings
       shell: bash
@@ -287,6 +297,7 @@ runs:
       shell: bash
       working-directory: ${{ inputs.working-directory }}
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         GH_TOKEN: ${{ inputs.github-token }}
         PR_NUMBER: ${{ inputs.pr-number }}
         HEAD_SHA: ${{ inputs.head-sha }}
@@ -321,6 +332,7 @@ runs:
       shell: bash
       working-directory: ${{ inputs.working-directory }}
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         GH_TOKEN: ${{ inputs.github-token }}
         PR_NUMBER: ${{ inputs.pr-number }}
         HEAD_SHA: ${{ inputs.head-sha }}
@@ -334,6 +346,7 @@ runs:
       if: steps.guard.outputs.skip != 'true' && inputs.post-mode != 'none' && inputs.skip-unchanged == 'true'
       shell: bash
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         GH_TOKEN: ${{ inputs.github-token }}
         PR_NUMBER: ${{ inputs.pr-number }}
         HEAD_SHA: ${{ inputs.head-sha }}
@@ -367,6 +380,7 @@ runs:
       if: steps.guard.outputs.skip != 'true' && steps.rereview.outputs.skipped != 'true' && inputs.post-mode != 'none' && inputs.status-comment == 'true'
       shell: bash
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         GH_TOKEN: ${{ inputs.github-token }}
         PR_NUMBER: ${{ inputs.pr-number }}
         HEAD_SHA: ${{ inputs.head-sha }}
@@ -386,6 +400,7 @@ runs:
       if: steps.guard.outputs.skip != 'true' && steps.rereview.outputs.skipped != 'true' && inputs.check-run == 'true'
       shell: bash
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         GH_TOKEN: ${{ inputs.github-token }}
         HEAD_SHA: ${{ inputs.head-sha }}
         BASE_REF: ${{ inputs.base-ref }}
@@ -403,6 +418,7 @@ runs:
       if: steps.guard.outputs.skip != 'true' && steps.rereview.outputs.skipped != 'true'
       shell: bash
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         NODE_VERSION: ${{ inputs.node-version }}
         PNPM_VERSION: ${{ inputs.pnpm-version }}
       run: |
@@ -418,6 +434,7 @@ runs:
       if: steps.guard.outputs.skip != 'true' && steps.rereview.outputs.skipped != 'true'
       shell: bash
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         CODEX_VERSION: ${{ inputs.codex-version }}
         PNPM_VERSION: ${{ inputs.pnpm-version }}
       run: |
@@ -469,6 +486,7 @@ runs:
       if: steps.guard.outputs.skip != 'true' && steps.rereview.outputs.skipped != 'true' && steps.pinned.outputs.cache-key == '' && steps.ready.outputs.ready != 'true'
       shell: bash
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         CODEX_VERSION: ${{ inputs.codex-version }}
         PNPM_VERSION: ${{ inputs.pnpm-version }}
       run: |
@@ -524,7 +542,7 @@ runs:
       with:
         role-to-assume: ${{ inputs.aws-role-to-assume }}
         aws-region: ${{ inputs.aws-region }}
-        role-session-name: codex-review-${{ github.run_id }}
+        role-session-name: ${{ inputs.engine }}-review-${{ github.run_id }}
         role-duration-seconds: 3600
         output-env-credentials: false
         output-credentials: true
@@ -533,6 +551,7 @@ runs:
       if: steps.guard.outputs.skip != 'true' && steps.rereview.outputs.skipped != 'true'
       shell: bash
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         CODEX_HOME: ${{ runner.temp }}/codex-home
         CODEX_PROVIDER: ${{ steps.settings.outputs.codex-provider }}
         MODEL: ${{ steps.settings.outputs.model }}
@@ -551,6 +570,7 @@ runs:
       shell: bash
       working-directory: ${{ inputs.working-directory }}
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         CODEX_API_KEY: ${{ inputs.provider == 'openai' && inputs.openai-api-key || '' }}
         AWS_REGION: ${{ inputs.aws-region }}
         AWS_ACCESS_KEY_ID: ${{ steps.aws.outputs.aws-access-key-id }}
@@ -602,6 +622,7 @@ runs:
       if: steps.guard.outputs.skip != 'true' && steps.rereview.outputs.skipped != 'true'
       shell: bash
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         CODEX_HOME: ${{ runner.temp }}/codex-home
         CODEX_HOMES_FILE: ${{ runner.temp }}/codex-review-homes.txt
         MODEL: ${{ steps.settings.outputs.model }}
@@ -614,6 +635,7 @@ runs:
       shell: bash
       working-directory: ${{ inputs.working-directory }}
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         CODEX_HOME: ${{ runner.temp }}/codex-home
         CODEX_HOMES_FILE: ${{ runner.temp }}/codex-review-homes.txt
         COVERAGE_FILE: ${{ runner.temp }}/codex-review-coverage.json
@@ -629,6 +651,7 @@ runs:
       if: steps.guard.outputs.skip != 'true' && steps.rereview.outputs.skipped != 'true'
       shell: bash
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         GH_TOKEN: ${{ inputs.github-token }}
         PR_NUMBER: ${{ inputs.pr-number }}
         HEAD_SHA: ${{ inputs.head-sha }}
@@ -676,6 +699,7 @@ runs:
       if: always() && steps.publish.outputs.posted == 'true'
       shell: bash
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         GH_TOKEN: ${{ inputs.github-token }}
         PR_NUMBER: ${{ inputs.pr-number }}
         HEAD_SHA: ${{ inputs.head-sha }}
@@ -695,6 +719,7 @@ runs:
       if: always() && inputs.sarif-file != '' && steps.publish.outputs.findings-file != ''
       shell: bash
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         FINDINGS_FILE: ${{ steps.publish.outputs.findings-file }}
         SARIF_FILE: ${{ inputs.sarif-file }}
         REVIEW_TITLE: ${{ inputs.title }}
@@ -705,6 +730,7 @@ runs:
       if: always() && !cancelled() && steps.check.outputs.check-run-id != ''
       shell: bash
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         GH_TOKEN: ${{ inputs.github-token }}
         HEAD_SHA: ${{ inputs.head-sha }}
         BASE_REF: ${{ inputs.base-ref }}
@@ -730,6 +756,7 @@ runs:
       if: cancelled() && steps.status.outputs.status-comment-id != '' && steps.publish.outputs.posted != 'true'
       shell: bash
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         GH_TOKEN: ${{ inputs.github-token }}
         PR_NUMBER: ${{ inputs.pr-number }}
         HEAD_SHA: ${{ inputs.head-sha }}
@@ -747,6 +774,7 @@ runs:
       if: cancelled() && steps.check.outputs.check-run-id != ''
       shell: bash
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         GH_TOKEN: ${{ inputs.github-token }}
         HEAD_SHA: ${{ inputs.head-sha }}
         BASE_REF: ${{ inputs.base-ref }}
@@ -764,6 +792,7 @@ runs:
       if: failure() && steps.publish.outputs.posted != 'true' && inputs.post-mode != 'none'
       shell: bash
       env:
+        REVIEW_ENGINE: ${{ inputs.engine }}
         GH_TOKEN: ${{ inputs.github-token }}
         PR_NUMBER: ${{ inputs.pr-number }}
         HEAD_SHA: ${{ inputs.head-sha }}

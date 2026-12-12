@@ -121,6 +121,7 @@ Everything is optional. `base-branches` defaults to your repository's default br
 
 | Input | Default | Description |
 |---|---|---|
+| `engine` | `codex` | Reviewer name behind comment markers, labels and the concurrency group; only `codex` is supported for now |
 | `base-branches` | default branch | Comma-separated base branches that may be reviewed |
 | `command` | `@gpt review` | Comment prefix that requests a review |
 | `skip-unchanged` | `true` | Skip a re-review of a commit that already has one with the same settings |
@@ -453,6 +454,7 @@ The workflow mints an app token with `actions/create-github-app-token` and passe
 | Input | Default | Description |
 |---|---|---|
 | **Model** | | |
+| `engine` | `codex` | Reviewer name behind comment markers, labels and state; only `codex` is supported for now |
 | `provider` | `openai` | `openai` or `bedrock` |
 | `model` | per provider | `gpt-6.1-sol` (openai) or `us.openai.gpt-6-sol` (bedrock) |
 | `reasoning-effort` | `medium` | `low`, `medium`, `high`, `xhigh` |

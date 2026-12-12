@@ -37,12 +37,13 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import filters  # noqa: E402
+from engine import ENGINE  # noqa: E402
 
 COMMIT_ENV = {
-    "GIT_AUTHOR_NAME": "codex-pr-review",
-    "GIT_AUTHOR_EMAIL": "codex-pr-review@localhost",
-    "GIT_COMMITTER_NAME": "codex-pr-review",
-    "GIT_COMMITTER_EMAIL": "codex-pr-review@localhost",
+    "GIT_AUTHOR_NAME": f"{ENGINE}-pr-review",
+    "GIT_AUTHOR_EMAIL": f"{ENGINE}-pr-review@localhost",
+    "GIT_COMMITTER_NAME": f"{ENGINE}-pr-review",
+    "GIT_COMMITTER_EMAIL": f"{ENGINE}-pr-review@localhost",
     "GIT_AUTHOR_DATE": "1000000000 +0000",
     "GIT_COMMITTER_DATE": "1000000000 +0000",
 }
@@ -317,12 +318,12 @@ def synthetic_base(files: list, base: str, head: str, cwd: str, index_file: str,
             stdin="\0".join(entries) + "\0", env=environment)
     tree = git(["write-tree"], cwd, env=environment).strip()
 
-    message = "codex-pr-review: base for %s" % label
+    message = f"{ENGINE}-pr-review: base for {label}"
     base_commit = git(["commit-tree", tree, "-p", base, "-m", message], cwd,
                       env=COMMIT_ENV).strip()
     head_tree = git(["rev-parse", head + "^{tree}"], cwd).strip()
     head_commit = git(["commit-tree", head_tree, "-p", base_commit,
-                       "-m", "codex-pr-review: head for %s" % label], cwd,
+                       "-m", f"{ENGINE}-pr-review: head for {label}"], cwd,
                       env=COMMIT_ENV).strip()
     return base_commit, head_commit
 

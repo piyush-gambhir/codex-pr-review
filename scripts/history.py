@@ -35,10 +35,11 @@ import urllib.error
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import filters  # noqa: E402
+from engine import ENGINE  # noqa: E402
 
-STATE_PREFIX = "<!-- codex-pr-review-state "
+STATE_PREFIX = f"<!-- {ENGINE}-pr-review-state "
 STATE_RE = re.compile(re.escape(STATE_PREFIX) + r"(\{.*?\})\s*-->", re.DOTALL)
-FINDING_PREFIX = "<!-- codex-pr-review-finding "
+FINDING_PREFIX = f"<!-- {ENGINE}-pr-review-finding "
 FINDING_RE = re.compile(re.escape(FINDING_PREFIX) + r"([0-9a-f]+)\s*-->")
 STOPWORDS = frozenset(
     "a an and are as at be by can for from has have in into is it its may not of on or "

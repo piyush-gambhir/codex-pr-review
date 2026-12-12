@@ -23,10 +23,11 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from engine import ENGINE  # noqa: E402
 from publish_review import plural, set_output  # noqa: E402
 
 SCHEMA = "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json"
-TOOL_NAME = "Codex PR Review"
+TOOL_NAME = f"{ENGINE.capitalize()} PR Review"
 TOOL_URI = "https://github.com/piyush-gambhir/codex-pr-review"
 FINGERPRINT_KEY = "codexPrReview/v1"
 LEVEL = {0: "error", 1: "error", 2: "warning", 3: "note"}
@@ -41,8 +42,8 @@ DESCRIPTION = {
 
 def rule(priority: int) -> dict:
     return {
-        "id": f"codex-review/p{priority}",
-        "name": f"CodexReviewP{priority}",
+        "id": f"{ENGINE}-review/p{priority}",
+        "name": f"{ENGINE.capitalize()}ReviewP{priority}",
         "shortDescription": {"text": f"Codex review finding (P{priority})"},
         "fullDescription": {"text": DESCRIPTION[priority]},
         "defaultConfiguration": {"level": LEVEL[priority]},
@@ -64,7 +65,7 @@ def result(finding: dict) -> dict:
     if body:
         text = f"{text}\n\n{body}"
     return {
-        "ruleId": f"codex-review/p{priority}",
+        "ruleId": f"{ENGINE}-review/p{priority}",
         "ruleIndex": priority,
         "level": LEVEL.get(priority, "note"),
         "message": {"text": text},
