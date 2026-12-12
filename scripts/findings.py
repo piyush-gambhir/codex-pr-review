@@ -23,11 +23,11 @@ REVIEW_FIELDS = {"summary": str, "findings": list}
 REVIEW_REQUIRED = ("summary", "findings")
 FINDING_FIELDS = {"priority": int, "title": str, "path": str, "start": int, "end": int,
                   "body": str, "suggestion": str}
-FINDING_REQUIRED = ("priority", "title", "path", "start", "end", "body")
+FINDING_REQUIRED = ("priority", "title", "path", "start", "end", "body", "suggestion")
 MINIMUM = {"priority": 0, "start": 1, "end": 1}
 MAXIMUM = {"priority": 3}
 NON_EMPTY = ("title", "path")
-TYPE_NAMES = {str: "a string", int: "an integer", list: "an array", dict: "an object"}
+TYPE_NAMES = {str: "a string", int: "an integer", list: "an array"}
 
 
 class FindingsError(ValueError):
@@ -56,26 +56,25 @@ def _check_object(value, fields: dict, required: tuple, where: str) -> None:
             raise FindingsError(f"{field} must not be empty.")
 
 
+def validate_finding(finding, where: str = "finding") -> None:
+    """Raise FindingsError naming the first field of one finding that breaks the schema."""
+    _check_object(finding, FINDING_FIELDS, FINDING_REQUIRED, where)
+
+
 def validate(document) -> None:
     """Raise FindingsError naming the first field that breaks the schema."""
     _check_object(document, REVIEW_FIELDS, REVIEW_REQUIRED, "")
     for index, finding in enumerate(document["findings"]):
-        _check_object(finding, FINDING_FIELDS, FINDING_REQUIRED, f"findings[{index}]")
+        validate_finding(finding, f"findings[{index}]")
 
 
 def load(path: str) -> dict:
-    """Read and check a findings document.
-
-    A finding without a suggestion gets an empty one, so later steps see the
-    same keys whichever reviewer wrote the file.
-    """
+    """Read and check a findings document."""
     try:
         document = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
     except ValueError as error:
         raise FindingsError(f"{path} is not valid JSON: {error}") from None
     validate(document)
-    for finding in document["findings"]:
-        finding.setdefault("suggestion", "")
     return document
 
 

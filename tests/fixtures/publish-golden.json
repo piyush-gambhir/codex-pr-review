@@ -135,6 +135,73 @@
   "step-summary": "## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 75/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 2 issues to address (1 P1, 1 P2)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| 1 P2 finding | -5 |\n| **Health** | **75 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nFull review: 3 changed file(s) in 2 shard(s), 2 pass(es).\n\n- **src (2 files)**: The pricing helpers mis-handle discounts and empty carts.\n\n**Across areas:** The coupon API changed without its callers.\n\nNot reviewed: lib (1 file) (no answer within 10 minute(s)).\n\n|  | Priority | Issue | Location |\n|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Convert the percentage to a fraction <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/suggestion.svg\" width=\"16\" height=\"16\" alt=\"Suggested fix\"> | [`src/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L16) |\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> | P2 | Update callers of applyCoupon | [`src/cart.ts:40-44`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/cart.ts#L40-L44) |\n\n**Details** (click to expand)\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> <b>P1</b> \u00b7 Convert the percentage to a fraction \u00b7 <code>src/pricing.ts:16</code></summary>\n\n[`src/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L16)\n\nFor a 10% discount this returns a negative total.\n\n**Suggested fix**\n\n```\n  const discounted = subtotal - subtotal * (percent / 100);\n```\n\n</details>\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> <b>P2</b> \u00b7 Update callers of applyCoupon \u00b7 <code>src/cart.ts:40-44</code></summary>\n\n[`src/cart.ts:40-44`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/cart.ts#L40-L44)\n\n`applyCoupon` now takes cents, but `cart.ts` still passes dollars:\n\n```ts\napplyCoupon(total / 100)\n```\n\n</details>\n\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n",
   "summary-file": "Full review: 3 changed file(s) in 2 shard(s), 2 pass(es).\n\n- **src (2 files)**: The pricing helpers mis-handle discounts and empty carts.\n\n**Across areas:** The coupon API changed without its callers.\n\nNot reviewed: lib (1 file) (no answer within 10 minute(s))."
  },
+ "line-0-next-to-valid": {
+  "calls": [
+   [
+    "GET",
+    "/repos/o/r/issues/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/files?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/pulls/1/reviews",
+    {
+     "body": "<!-- codex-pr-review -->\n\n## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 80/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 1 issue to address (1 P1)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| **Health** | **80 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nTwo notes.\n\n|  | Priority | Issue | Location | Where |\n|---|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Guard the empty cart | [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15) | <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/inline.svg\" width=\"16\" height=\"16\" alt=\"Commented inline on the diff\"> Inline |\n\n<sub>1 lower-priority finding below P3 not shown.</sub>\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n\n<!-- codex-pr-review-state {\"v\":1,\"sha\":\"0123456789abcdef0123456789abcdef01234567\",\"findings\":[{\"fp\":\"4422b9fcf127\",\"pri\":1,\"path\":\"src/pricing.ts\",\"line\":15,\"title\":\"Guard the empty cart\"}],\"cfg\":\"75e5557d43f1\",\"vd\":\"changes-requested\",\"hs\":80} -->",
+     "comments": [
+      {
+       "body": "<img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> **P1 \u00b7 Guard the empty cart**\n\nDivides by zero.\n\n<sub>Codex review \u00b7 [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15)</sub>\n<!-- codex-pr-review-finding 4422b9fcf127 -->\n<!-- codex-pr-review -->",
+       "line": 15,
+       "path": "src/pricing.ts",
+       "side": "RIGHT"
+      }
+     ],
+     "commit_id": "0123456789abcdef0123456789abcdef01234567",
+     "event": "COMMENT"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/labels",
+    {
+     "color": "d93f0b",
+     "description": "Codex review: changes requested",
+     "name": "codex: changes-requested"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/issues/1/labels",
+    {
+     "labels": [
+      "codex: changes-requested"
+     ]
+    },
+    null
+   ]
+  ],
+  "code": 0,
+  "findings-file": "[\n  {\n    \"priority\": 1,\n    \"title\": \"Guard the empty cart\",\n    \"path\": \"src/pricing.ts\",\n    \"start\": 15,\n    \"end\": 15,\n    \"body\": \"Divides by zero.\",\n    \"suggestion\": \"\",\n    \"fingerprint\": \"4422b9fcf127\"\n  }\n]",
+  "health-file": "{\"verdict\": \"changes-requested\", \"score\": 80, \"confidence\": \"high\", \"reason\": \"one pass over the whole diff\", \"deductions\": [[\"1 P1 finding\", 20]], \"capped\": false, \"previous-score\": null, \"previous-verdict\": \"\"}",
+  "outputs": "findings-count=1\nhighest-priority=P1\nfindings-file=$TMP/codex-review-findings.json\nfiltered-count=1\nresolved-count=0\npath-filtered-count=0\nverdict=changes-requested\nhealth-score=80\nconfidence=high\nhealth-trend=\nposted=true\nlabel=codex: changes-requested\n",
+  "stdout": "Parsed 2 finding(s); 1 at P3 or above.\nVerdict: Changes requested \u00b7 Health 80/100 \u00b7 Confidence: high (one pass over the whole diff)\nHid 0 earlier Codex comment(s).\nPosted review (COMMENT): 1 issue, 1 inline.\nLabelled `codex: changes-requested`.\n",
+  "step-summary": "## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 80/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 1 issue to address (1 P1)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| **Health** | **80 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nTwo notes.\n\n|  | Priority | Issue | Location |\n|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Guard the empty cart | [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15) |\n\n**Details** (click to expand)\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> <b>P1</b> \u00b7 Guard the empty cart \u00b7 <code>src/pricing.ts:15</code></summary>\n\n[`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15)\n\nDivides by zero.\n\n</details>\n\n<sub>1 lower-priority finding below P3 not shown.</sub>\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n",
+  "summary-file": "Two notes."
+ },
  "no-findings": {
   "calls": [
    [
@@ -199,6 +266,73 @@
   "stdout": "Parsed 0 finding(s); 0 at P3 or above.\nSince fedcba9: 1 resolved, 0 still open, 0 not re-checked.\nVerdict: Ready to merge \u00b7 Health 100/100 \u00b7 Confidence: high (one pass over the whole diff)\nHid 0 earlier Codex comment(s).\nPosted comment with 0 findings.\nResolved 0 fixed thread(s).\nLabelled `codex: ready`.\n",
   "step-summary": "## Codex review\n\n> [!TIP]\n> **Ready to merge** \u00b7 Health 100/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> No issues found. \u00b7 1 resolved\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| **Health** | **100 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nNo issues found in the changes.\n\n**Resolved since last review (1)**\n\n- <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/resolved.svg\" width=\"16\" height=\"16\" alt=\"Resolved\"> ~~Handle zero units~~ \u00b7 [`src/pricing.ts:15`](https://github.com/o/r/blob/fedcba9876543210fedcba9876543210fedcba98/src/pricing.ts#L15)\n\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n",
   "summary-file": "No issues found in the changes."
+ },
+ "p7-next-to-valid": {
+  "calls": [
+   [
+    "GET",
+    "/repos/o/r/issues/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/files?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/pulls/1/reviews",
+    {
+     "body": "<!-- codex-pr-review -->\n\n## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 80/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 1 issue to address (1 P1)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| **Health** | **80 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nTwo notes.\n\n|  | Priority | Issue | Location | Where |\n|---|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Guard the empty cart | [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15) | <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/inline.svg\" width=\"16\" height=\"16\" alt=\"Commented inline on the diff\"> Inline |\n\n<sub>1 lower-priority finding below P3 not shown.</sub>\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n\n<!-- codex-pr-review-state {\"v\":1,\"sha\":\"0123456789abcdef0123456789abcdef01234567\",\"findings\":[{\"fp\":\"4422b9fcf127\",\"pri\":1,\"path\":\"src/pricing.ts\",\"line\":15,\"title\":\"Guard the empty cart\"}],\"cfg\":\"75e5557d43f1\",\"vd\":\"changes-requested\",\"hs\":80} -->",
+     "comments": [
+      {
+       "body": "<img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> **P1 \u00b7 Guard the empty cart**\n\nDivides by zero.\n\n<sub>Codex review \u00b7 [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15)</sub>\n<!-- codex-pr-review-finding 4422b9fcf127 -->\n<!-- codex-pr-review -->",
+       "line": 15,
+       "path": "src/pricing.ts",
+       "side": "RIGHT"
+      }
+     ],
+     "commit_id": "0123456789abcdef0123456789abcdef01234567",
+     "event": "COMMENT"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/labels",
+    {
+     "color": "d93f0b",
+     "description": "Codex review: changes requested",
+     "name": "codex: changes-requested"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/issues/1/labels",
+    {
+     "labels": [
+      "codex: changes-requested"
+     ]
+    },
+    null
+   ]
+  ],
+  "code": 0,
+  "findings-file": "[\n  {\n    \"priority\": 1,\n    \"title\": \"Guard the empty cart\",\n    \"path\": \"src/pricing.ts\",\n    \"start\": 15,\n    \"end\": 15,\n    \"body\": \"Divides by zero.\",\n    \"suggestion\": \"\",\n    \"fingerprint\": \"4422b9fcf127\"\n  }\n]",
+  "health-file": "{\"verdict\": \"changes-requested\", \"score\": 80, \"confidence\": \"high\", \"reason\": \"one pass over the whole diff\", \"deductions\": [[\"1 P1 finding\", 20]], \"capped\": false, \"previous-score\": null, \"previous-verdict\": \"\"}",
+  "outputs": "findings-count=1\nhighest-priority=P1\nfindings-file=$TMP/codex-review-findings.json\nfiltered-count=1\nresolved-count=0\npath-filtered-count=0\nverdict=changes-requested\nhealth-score=80\nconfidence=high\nhealth-trend=\nposted=true\nlabel=codex: changes-requested\n",
+  "stdout": "Parsed 2 finding(s); 1 at P3 or above.\nVerdict: Changes requested \u00b7 Health 80/100 \u00b7 Confidence: high (one pass over the whole diff)\nHid 0 earlier Codex comment(s).\nPosted review (COMMENT): 1 issue, 1 inline.\nLabelled `codex: changes-requested`.\n",
+  "step-summary": "## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 80/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 1 issue to address (1 P1)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| **Health** | **80 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nTwo notes.\n\n|  | Priority | Issue | Location |\n|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Guard the empty cart | [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15) |\n\n**Details** (click to expand)\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> <b>P1</b> \u00b7 Guard the empty cart \u00b7 <code>src/pricing.ts:15</code></summary>\n\n[`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15)\n\nDivides by zero.\n\n</details>\n\n<sub>1 lower-priority finding below P3 not shown.</sub>\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n",
+  "summary-file": "Two notes."
  },
  "prefixed-comment-filtered": {
   "calls": [

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Review findings",
-  "description": "One reviewer's result for a pull request: a prose summary and the findings it reported. Every reviewer produces this and scripts/publish_review.py consumes it. scripts/findings.py checks the same rules without a JSON Schema library.",
+  "description": "One reviewer's result for a pull request: a prose summary and the findings it reported. Every reviewer produces this and scripts/publish_review.py consumes it. scripts/findings.py checks the same rules without a JSON Schema library, and it is what enforces limits such as minLength and minimum, since some model providers ignore them when generating output.",
   "type": "object",
   "required": ["summary", "findings"],
   "additionalProperties": false,
@@ -18,14 +18,14 @@
   "$defs": {
     "finding": {
       "type": "object",
-      "required": ["priority", "title", "path", "start", "end", "body"],
+      "required": ["priority", "title", "path", "start", "end", "body", "suggestion"],
       "additionalProperties": false,
       "properties": {
         "priority": {
           "type": "integer",
           "minimum": 0,
           "maximum": 3,
-          "description": "0 is the most severe (P0), 3 the least (P3)."
+          "description": "0 is the most severe (P0), 3 the least (P3). Must be a JSON integer: 1.0 is rejected."
         },
         "title": {
           "type": "string",
@@ -40,12 +40,12 @@
         "start": {
           "type": "integer",
           "minimum": 1,
-          "description": "First line of the finding in the new version of the file."
+          "description": "First line of the finding in the new version of the file. Must be a JSON integer: 4.0 is rejected."
         },
         "end": {
           "type": "integer",
           "minimum": 1,
-          "description": "Last line of the finding; equal to start for a single line."
+          "description": "Last line of the finding; equal to start for a single line. Must be a JSON integer: 4.0 is rejected."
         },
         "body": {
           "type": "string",
@@ -53,7 +53,7 @@
         },
         "suggestion": {
           "type": "string",
-          "description": "Replacement code for lines start to end, without a code fence; empty or absent when there is no suggested fix."
+          "description": "Replacement code for lines start to end, without a code fence; an empty string when there is no suggested fix."
         }
       }
     }

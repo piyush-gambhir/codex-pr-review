@@ -669,6 +669,7 @@ runs:
         RERUN_HINT: ${{ inputs.rerun-hint }}
         STATUS_COMMENT_ID: ${{ steps.status.outputs.status-comment-id }}
         REVIEW_JSON: ${{ steps.review.outputs.review-json }}
+        DROPPED_COUNT: ${{ steps.review.outputs.dropped-count }}
         USAGE_TEXT: ${{ steps.usage.outputs.usage-text }}
         POST_MODE: ${{ inputs.post-mode }}
         HIDE_PREVIOUS: ${{ inputs.hide-previous }}

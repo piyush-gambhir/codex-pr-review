@@ -170,6 +170,11 @@ fi
 find "$run" -name auth.json -delete 2> /dev/null || true
 echo "codex exit: $status"
 
+export REVIEW_JSON="$run/codex-review.json"
+if [ "$status" -eq 0 ] && [ -s "$REVIEW_FILE" ]; then
+  python3 "$root/scripts/codex_findings.py" || status=$?
+fi
+
 if [ "$status" -ne 0 ] || [ ! -s "$REVIEW_FILE" ]; then
   post python3 "$root/scripts/status.py" fail
 
@@ -177,8 +182,7 @@ if [ "$status" -ne 0 ] || [ ! -s "$REVIEW_FILE" ]; then
   exit 1
 fi
 
-export REVIEW_JSON="$run/codex-review.json"
-python3 "$root/scripts/codex_findings.py"
+export DROPPED_COUNT="$(output dropped-count)"
 
 
 

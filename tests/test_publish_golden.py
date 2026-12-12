@@ -6,6 +6,11 @@ parsed REVIEW_FILE inside publish_review.py. Each scenario now goes Markdown ->
 codex_findings.py -> JSON -> publish_review.py, and every GitHub call, step
 output, job summary and file must still match it byte for byte.
 
+One scenario was recorded after the change, on purpose: "line-0-next-to-valid".
+The old path posted a finding at line 0; the findings format rejects it, so it is
+now dropped and counted as not shown, the way a P4 to P9 finding always was
+("p7-next-to-valid", recorded from the old path, shows that case is unchanged).
+
 After an intentional change to what gets posted, rerun with UPDATE_GOLDEN=1 to
 record the new output, and review the diff of the golden file.
 """
@@ -74,6 +79,16 @@ SCENARIOS = {
     "unparsable-findings": ("Some summary.\n\nFull review comments:\n\n- P1 broken line without a location\n  Body.\n",
                             {"POST_MODE": "review"}, None),
     "empty": ("   \n", {"POST_MODE": "review"}, None),
+    "p7-next-to-valid": (
+        "Two notes.\n\nFull review comments:\n\n"
+        f"- [P1] Guard the empty cart \u2014 {WORKSPACE}/src/pricing.ts:15\n  Divides by zero.\n\n"
+        f"- [P7] Rename a local \u2014 {WORKSPACE}/src/pricing.ts:18-19\n  Style only.\n",
+        {"POST_MODE": "review"}, None),
+    "line-0-next-to-valid": (
+        "Two notes.\n\nFull review comments:\n\n"
+        f"- [P1] Guard the empty cart \u2014 {WORKSPACE}/src/pricing.ts:15\n  Divides by zero.\n\n"
+        f"- [P2] Missing license header \u2014 {WORKSPACE}/src/pricing.ts:0\n  Add one.\n",
+        {"POST_MODE": "review"}, None),
 }
 
 
@@ -83,10 +98,13 @@ def review_input(tmp: str, text: str) -> dict:
     markdown = pathlib.Path(tmp, "codex-review.md")
     markdown.write_text(text, encoding="utf-8")
     review_json = pathlib.Path(tmp, "codex-review.json")
-    env = {"REVIEW_FILE": str(markdown), "REVIEW_JSON": str(review_json), "REVIEW_WORKSPACE": WORKSPACE}
+    outputs = pathlib.Path(tmp, "convert-output")
+    env = {"REVIEW_FILE": str(markdown), "REVIEW_JSON": str(review_json), "REVIEW_WORKSPACE": WORKSPACE,
+           "GITHUB_OUTPUT": str(outputs)}
     with mock.patch.dict(os.environ, env, clear=True), contextlib.redirect_stdout(io.StringIO()):
         assert codex_findings.main() == 0
-    return {"REVIEW_JSON": str(review_json)}
+    dropped = dict(line.split("=", 1) for line in outputs.read_text().splitlines())["dropped-count"]
+    return {"REVIEW_JSON": str(review_json), "DROPPED_COUNT": dropped}
 
 
 def run(name: str) -> dict:
@@ -107,6 +125,8 @@ def run(name: str) -> dict:
             "GITHUB_REPOSITORY": "o/r", "PR_NUMBER": "1", "GH_TOKEN": "t", "HEAD_SHA": SHA,
             "BASE_REF": "origin/main", "MODEL": "gpt-6.1-sol", "REASONING_EFFORT": "medium",
             "RUN_URL": "https://github.com/o/r/actions/runs/7", "RUNNER_TEMP": tmp,
+            # Pinned, so a release that moves icons.PINNED_REF does not change the recording.
+            "ICON_BASE_URL": "https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons",
             "GITHUB_OUTPUT": str(files["output"]), "GITHUB_STEP_SUMMARY": str(files["step-summary"]),
             "SUMMARY_FILE": str(files["summary"]), "HEALTH_FILE": str(files["health"]),
             "STATE_FILE": str(files["state"]), **extra,

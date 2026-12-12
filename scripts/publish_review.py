@@ -488,7 +488,10 @@ def main() -> int:
         print(f"::error::The review is not in the findings format: {error}")
         return 1
     summary, all_findings = review["summary"], review["findings"]
-    if not summary and not all_findings:
+    # Findings the converter dropped for breaking the format (codex_findings.py)
+    # count as not shown, as P4 to P9 findings always have.
+    dropped = int((env.get("DROPPED_COUNT") or "0").strip() or 0)
+    if not summary and not all_findings and not dropped:
         print("::error::Codex produced an empty review.")
         return 1
 
@@ -510,8 +513,8 @@ def main() -> int:
     in_scope = [f for f in all_findings if paths.allows(f["path"])]
     path_filtered_out = len(all_findings) - len(in_scope)
     findings = sorted((f for f in in_scope if f["priority"] <= max_priority), key=lambda f: f["priority"])
-    filtered_out = len(in_scope) - len(findings)
-    print(f"Parsed {len(all_findings)} finding(s); {len(findings)} at P{max_priority} or above.")
+    filtered_out = len(in_scope) - len(findings) + dropped
+    print(f"Parsed {len(all_findings) + dropped} finding(s); {len(findings)} at P{max_priority} or above.")
     notes = []
     if path_filtered_out:
         print(f"Dropped {path_filtered_out} finding(s) outside include-paths/exclude-paths.")
