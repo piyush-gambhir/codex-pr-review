@@ -7,6 +7,8 @@ import unittest
 from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
+import codex_findings  # noqa: E402
+import findings as findings_format  # noqa: E402
 import history  # noqa: E402
 import publish_review as pr  # noqa: E402
 
@@ -319,14 +321,14 @@ class PublishIntegrationTest(unittest.TestCase):
 
     def run_main(self, review_text, plan=None, **env):
         with tempfile.TemporaryDirectory() as tmp:
-            review = pathlib.Path(tmp, "review.md")
-            review.write_text(review_text)
+            review = pathlib.Path(tmp, "review.json")
+            findings_format.write(str(review), codex_findings.document(review_text, "/work"))
             state_file = pathlib.Path(tmp, "state.json")
             if plan is not None:
                 state_file.write_text(json.dumps(plan))
             out, summary = pathlib.Path(tmp, "out"), pathlib.Path(tmp, "summary")
-            base = {"REVIEW_FILE": str(review), "GITHUB_REPOSITORY": "o/r", "PR_NUMBER": "1",
-                    "HEAD_SHA": SHA, "REVIEW_WORKSPACE": "/work", "POST_MODE": "none",
+            base = {"REVIEW_JSON": str(review), "GITHUB_REPOSITORY": "o/r", "PR_NUMBER": "1",
+                    "HEAD_SHA": SHA, "POST_MODE": "none",
                     "STATE_FILE": str(state_file), "GITHUB_OUTPUT": str(out),
                     "GITHUB_STEP_SUMMARY": str(summary), "RUNNER_TEMP": tmp}
             self.calls = []
