@@ -23,6 +23,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from engine import ENGINE  # noqa: E402
 from publish_review import plural, set_output  # noqa: E402
 
 SCHEMA = "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json"
@@ -41,7 +42,7 @@ DESCRIPTION = {
 
 def rule(priority: int) -> dict:
     return {
-        "id": f"codex-review/p{priority}",
+        "id": f"{ENGINE}-review/p{priority}",
         "name": f"CodexReviewP{priority}",
         "shortDescription": {"text": f"Codex review finding (P{priority})"},
         "fullDescription": {"text": DESCRIPTION[priority]},
@@ -64,7 +65,7 @@ def result(finding: dict) -> dict:
     if body:
         text = f"{text}\n\n{body}"
     return {
-        "ruleId": f"codex-review/p{priority}",
+        "ruleId": f"{ENGINE}-review/p{priority}",
         "ruleIndex": priority,
         "level": LEVEL.get(priority, "note"),
         "message": {"text": text},

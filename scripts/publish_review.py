@@ -31,6 +31,7 @@ import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import coverage  # noqa: E402
+from engine import ENGINE  # noqa: E402
 import filters  # noqa: E402
 import history  # noqa: E402
 import icons as icon_set  # noqa: E402
@@ -39,8 +40,8 @@ import verdict as verdicts  # noqa: E402
 
 API = os.environ.get("GITHUB_API_URL", "https://api.github.com")
 GRAPHQL = os.environ.get("GITHUB_GRAPHQL_URL", "https://api.github.com/graphql")
-MARKER = "<!-- codex-pr-review -->"
-MARKER_PREFIX = "<!-- codex-pr-review"
+MARKER = f"<!-- {ENGINE}-pr-review -->"
+MARKER_PREFIX = f"<!-- {ENGINE}-pr-review"
 VERDICT_ALERT = {0: "CAUTION", 1: "CAUTION", 2: "WARNING", 3: "NOTE"}
 CLEAN_ALERT = "TIP"
 FINDING_RE = re.compile(
@@ -430,7 +431,7 @@ def set_output(key: str, value: str) -> None:
 
 def write_outputs(findings: list[dict], filtered_out: int, resolved: int = 0, path_filtered_out: int = 0,
                   health=None) -> None:
-    findings_file = pathlib.Path(os.environ.get("RUNNER_TEMP", ".")) / "codex-review-findings.json"
+    findings_file = pathlib.Path(os.environ.get("RUNNER_TEMP", ".")) / f"{ENGINE}-review-findings.json"
     findings_file.write_text(json.dumps(findings, indent=2), encoding="utf-8")
     highest = f"P{min(f['priority'] for f in findings)}" if findings else ""
     outputs = {
