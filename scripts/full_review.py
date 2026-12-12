@@ -45,7 +45,6 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import coverage  # noqa: E402
-from engine import ENGINE  # noqa: E402
 import filters  # noqa: E402
 import history  # noqa: E402
 import publish_review  # noqa: E402
@@ -120,10 +119,10 @@ class Settings:
         self.codex = env.get("CODEX_BIN") or str(self.temp / "codex-cli/node_modules/.bin/codex")
         self.home = env.get("CODEX_HOME") or str(self.temp / "codex-home")
         self.base_ref = (env.get("BASE_REF") or "").strip()
-        self.review_file = env.get("REVIEW_FILE") or str(self.temp / f"{ENGINE}-review.md")
-        self.events_file = env.get("EVENTS_FILE") or str(self.temp / f"{ENGINE}-review-events.jsonl")
-        self.coverage_file = env.get("COVERAGE_FILE") or str(self.temp / f"{ENGINE}-review-coverage.json")
-        self.homes_file = env.get("CODEX_HOMES_FILE") or str(self.temp / f"{ENGINE}-review-homes.txt")
+        self.review_file = env.get("REVIEW_FILE") or str(self.temp / "codex-review.md")
+        self.events_file = env.get("EVENTS_FILE") or str(self.temp / "codex-review-events.jsonl")
+        self.coverage_file = env.get("COVERAGE_FILE") or str(self.temp / "codex-review-coverage.json")
+        self.homes_file = env.get("CODEX_HOMES_FILE") or str(self.temp / "codex-review-homes.txt")
         self.shard_lines = number(env.get("SHARD_LINES"), 2500, 1)
         self.max_shards = number(env.get("MAX_SHARDS"), 24, 1)
         self.parallel = number(env.get("MAX_PARALLEL"), 4, 1)
@@ -288,11 +287,11 @@ def stop(process) -> None:
 
 def prepare(job: Pass, settings: Settings, index_file: str, base: str, head: str) -> None:
     """Give a pass its synthetic base, its home and its output files."""
-    run_dir = settings.temp / f"{ENGINE}-review-passes" / job.id
+    run_dir = settings.temp / "codex-review-passes" / job.id
     run_dir.mkdir(parents=True, exist_ok=True)
     job.review_file = str(run_dir / "review.md")
     job.events_file = str(run_dir / "events.jsonl")
-    job.home = pass_home(settings.home, settings.temp / f"{ENGINE}-review-homes" / job.id,
+    job.home = pass_home(settings.home, settings.temp / "codex-review-homes" / job.id,
                          job.instructions)
     if job.kind == "cross":
         job.base, job.commit, job.cwd = settings.base_ref, "", settings.workspace
@@ -501,9 +500,9 @@ def main() -> int:
               % (shard.index + 1, shard.name(), shard.lines, len(shard.files)))
 
     jobs = shard_passes(plan)
-    index_root = settings.temp / f"{ENGINE}-review-index"
+    index_root = settings.temp / "codex-review-index"
     index_root.mkdir(parents=True, exist_ok=True)
-    trees = Worktrees(settings.workspace, settings.temp / f"{ENGINE}-review-worktrees",
+    trees = Worktrees(settings.workspace, settings.temp / "codex-review-worktrees",
                       max(min(settings.parallel, max(len(jobs), 1)), 1))
     roots = [settings.workspace, os.path.realpath(settings.workspace),
              settings.env.get("REVIEW_WORKSPACE", "")]

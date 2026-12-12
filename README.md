@@ -454,7 +454,7 @@ The workflow mints an app token with `actions/create-github-app-token` and passe
 | Input | Default | Description |
 |---|---|---|
 | **Model** | | |
-| `engine` | `codex` | Reviewer name behind comment markers, labels and temp files; only `codex` is supported for now |
+| `engine` | `codex` | Reviewer name behind comment markers, labels and state; only `codex` is supported for now |
 | `provider` | `openai` | `openai` or `bedrock` |
 | `model` | per provider | `gpt-6.1-sol` (openai) or `us.openai.gpt-6-sol` (bedrock) |
 | `reasoning-effort` | `medium` | `low`, `medium`, `high`, `xhigh` |

@@ -431,7 +431,7 @@ def set_output(key: str, value: str) -> None:
 
 def write_outputs(findings: list[dict], filtered_out: int, resolved: int = 0, path_filtered_out: int = 0,
                   health=None) -> None:
-    findings_file = pathlib.Path(os.environ.get("RUNNER_TEMP", ".")) / f"{ENGINE}-review-findings.json"
+    findings_file = pathlib.Path(os.environ.get("RUNNER_TEMP", ".")) / "codex-review-findings.json"
     findings_file.write_text(json.dumps(findings, indent=2), encoding="utf-8")
     highest = f"P{min(f['priority'] for f in findings)}" if findings else ""
     outputs = {

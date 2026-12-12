@@ -9,11 +9,12 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
 import engine  # noqa: E402
 import history  # noqa: E402
 import publish_review  # noqa: E402
+import sarif  # noqa: E402
 import shards  # noqa: E402
 import status  # noqa: E402
 import verdict  # noqa: E402
 
-MODULES = (engine, publish_review, history, status, verdict, shards)
+MODULES = (engine, publish_review, history, status, verdict, shards, sarif)
 
 
 def reload_with(name):
@@ -40,6 +41,9 @@ class EngineNamesTest(unittest.TestCase):
         self.assertEqual(verdict.LABELS[verdict.READY],
                          ("codex: ready", "0e8a16", "Codex review: ready to merge"))
         self.assertEqual(verdict.LABELS[verdict.BLOCKED][0], "codex: blocked")
+        self.assertEqual(sarif.TOOL_NAME, "Codex PR Review")
+        self.assertEqual(sarif.rule(2)["name"], "CodexReviewP2")
+        self.assertEqual(sarif.rule(2)["id"], "codex-review/p2")
         self.assertEqual(shards.COMMIT_ENV["GIT_AUTHOR_NAME"], "codex-pr-review")
         self.assertEqual(shards.COMMIT_ENV["GIT_COMMITTER_EMAIL"], "codex-pr-review@localhost")
 
@@ -51,6 +55,8 @@ class EngineNamesTest(unittest.TestCase):
         self.assertIn("claude-pr-review-finding", history.FINDING_PREFIX)
         self.assertEqual(verdict.LABELS[verdict.NITS][0], "claude: nits")
         self.assertEqual(verdict.LABELS[verdict.NITS][2], "Claude review: mergeable, with nits")
+        self.assertEqual(sarif.TOOL_NAME, "Claude PR Review")
+        self.assertEqual(sarif.rule(1)["name"], "ClaudeReviewP1")
         self.assertNotEqual(publish_review.MARKER, "<!-- codex-pr-review -->")
 
     def test_invalid_names_are_rejected(self):

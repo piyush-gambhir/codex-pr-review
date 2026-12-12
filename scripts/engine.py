@@ -1,7 +1,7 @@
 """The reviewer name every shared identifier is built from.
 
 Several reviewers may review the same pull request at once, so their comment
-markers, state, labels and temp files must not collide. Each is named after the
+markers, state and labels must not collide. Each is named after the
 reviewer (`codex` today); set REVIEW_ENGINE to change it. With the default every
 identifier is exactly what it was before the name existed.
 
