@@ -580,6 +580,7 @@ runs:
         BASE_REF: ${{ steps.history.outputs.review-base || inputs.base-ref }}
         REVIEW_MODE: ${{ steps.guard.outputs.review-mode }}
         REVIEW_FILE: ${{ runner.temp }}/codex-review.md
+        REVIEW_JSON: ${{ runner.temp }}/codex-review.json
         EVENTS_FILE: ${{ runner.temp }}/codex-review-events.jsonl
         COVERAGE_FILE: ${{ runner.temp }}/codex-review-coverage.json
         CODEX_HOMES_FILE: ${{ runner.temp }}/codex-review-homes.txt
@@ -616,6 +617,10 @@ runs:
           echo "::error::Codex review failed or produced no output (exit $status)."
           exit 1
         fi
+
+        # Every later step reads the reviewer-neutral findings JSON, not Codex's Markdown.
+        python3 "$GITHUB_ACTION_PATH/scripts/codex_findings.py"
+        echo "review-json=$REVIEW_JSON" >> "$GITHUB_OUTPUT"
 
     - name: Measure token usage and cost
       id: usage
@@ -663,8 +668,7 @@ runs:
         RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         RERUN_HINT: ${{ inputs.rerun-hint }}
         STATUS_COMMENT_ID: ${{ steps.status.outputs.status-comment-id }}
-        REVIEW_FILE: ${{ steps.review.outputs.review-file }}
-        REVIEW_WORKSPACE: ${{ github.workspace }}/${{ inputs.working-directory }}
+        REVIEW_JSON: ${{ steps.review.outputs.review-json }}
         USAGE_TEXT: ${{ steps.usage.outputs.usage-text }}
         POST_MODE: ${{ inputs.post-mode }}
         HIDE_PREVIOUS: ${{ inputs.hide-previous }}

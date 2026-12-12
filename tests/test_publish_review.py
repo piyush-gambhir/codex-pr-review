@@ -9,6 +9,8 @@ import urllib.error
 from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
+import codex_findings  # noqa: E402
+import findings as findings_format  # noqa: E402
 import publish_review as pr  # noqa: E402
 
 FIXTURES = pathlib.Path(__file__).parent / "fixtures"
@@ -313,12 +315,12 @@ class PathFilterMainTest(unittest.TestCase):
 def run_publish(review_text, **env):
     """Run publish_review.main() on one review, returning (code, outputs, findings, summary)."""
     with tempfile.TemporaryDirectory() as tmp:
-        review = pathlib.Path(tmp, "review.md")
-        review.write_text(review_text)
+        review = pathlib.Path(tmp, "review.json")
+        findings_format.write(str(review), codex_findings.document(review_text, WORKSPACE))
         out, summary = pathlib.Path(tmp, "out"), pathlib.Path(tmp, "summary")
         base = {
-            "REVIEW_FILE": str(review), "GITHUB_REPOSITORY": "o/r", "PR_NUMBER": "1",
-            "HEAD_SHA": SHA, "REVIEW_WORKSPACE": WORKSPACE, "POST_MODE": "none",
+            "REVIEW_JSON": str(review), "GITHUB_REPOSITORY": "o/r", "PR_NUMBER": "1",
+            "HEAD_SHA": SHA, "POST_MODE": "none",
             "GITHUB_OUTPUT": str(out), "GITHUB_STEP_SUMMARY": str(summary), "RUNNER_TEMP": tmp,
         }
         with mock.patch.dict(os.environ, {**base, **env}, clear=True):
@@ -352,9 +354,9 @@ class MainTest(unittest.TestCase):
 
     def test_empty_review_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
-            review = pathlib.Path(tmp, "r.md")
-            review.write_text("   ")
-            with mock.patch.dict(os.environ, {"REVIEW_FILE": str(review)}, clear=True):
+            review = pathlib.Path(tmp, "r.json")
+            findings_format.write(str(review), codex_findings.document("   ", WORKSPACE))
+            with mock.patch.dict(os.environ, {"REVIEW_JSON": str(review)}, clear=True):
                 self.assertEqual(pr.main(), 1)
 
     def test_posts_single_comment_mode(self):

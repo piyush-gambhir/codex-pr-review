@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Turn a `codex exec review` final message into pull request feedback.
+"""Turn a review into pull request feedback.
 
-Codex renders its native review as a summary, then a "Full review comments:"
-list where each finding looks like:
+The review arrives as the findings JSON (schemas/findings.schema.json, read
+with findings.py). For Codex, codex_findings.py writes it from the review
+message with parse_review() below. Codex renders its native review as a
+summary, then a "Full review comments:" list where each finding looks like:
 
     - [P1] Title \u2014 /abs/path/to/file.ts:15-18      (\u2014 is an em dash)
       Explanation, possibly over several lines.
@@ -33,6 +35,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import coverage  # noqa: E402
 from engine import ENGINE  # noqa: E402
 import filters  # noqa: E402
+import findings as findings_format  # noqa: E402
 import history  # noqa: E402
 import icons as icon_set  # noqa: E402
 import suggestions  # noqa: E402
@@ -479,8 +482,13 @@ def write_summary(summary: str, findings: list[dict], ctx: Context) -> None:
 
 def main() -> int:
     env = os.environ
-    text = pathlib.Path(env["REVIEW_FILE"]).read_text(encoding="utf-8").strip()
-    if not text:
+    try:
+        review = findings_format.load(env["REVIEW_JSON"])
+    except findings_format.FindingsError as error:
+        print(f"::error::The review is not in the findings format: {error}")
+        return 1
+    summary, all_findings = review["summary"], review["findings"]
+    if not summary and not all_findings:
         print("::error::Codex produced an empty review.")
         return 1
 
@@ -497,9 +505,6 @@ def main() -> int:
     paths = filters.PathFilter.from_env(dict(env))
     native_suggestions = env.get("SUGGESTIONS", "true").strip().lower() != "false"
 
-    summary, all_findings = parse_review(text, env.get("REVIEW_WORKSPACE", ""))
-    if not all_findings:
-        summary = text
     for finding in all_findings:
         finding["fingerprint"] = history.fingerprint(finding["path"], finding["title"])
     in_scope = [f for f in all_findings if paths.allows(f["path"])]

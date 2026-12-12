@@ -177,6 +177,9 @@ if [ "$status" -ne 0 ] || [ ! -s "$REVIEW_FILE" ]; then
   exit 1
 fi
 
+export REVIEW_JSON="$run/codex-review.json"
+python3 "$root/scripts/codex_findings.py"
+
 
 
 
