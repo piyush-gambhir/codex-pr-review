@@ -8,6 +8,8 @@ import urllib.error
 from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
+import codex_findings  # noqa: E402
+import findings as findings_format  # noqa: E402
 import history  # noqa: E402
 import pr_state  # noqa: E402
 import publish_review as pr  # noqa: E402
@@ -195,14 +197,15 @@ class FetchTest(unittest.TestCase):
 def run_review(api, previous_entries, **env):
     """One whole run against a fake API: history plan, then publish."""
     with tempfile.TemporaryDirectory() as tmp:
-        review = pathlib.Path(tmp, "review.md")
-        review.write_text((FIXTURES / "review-two-findings.md").read_text(), encoding="utf-8")
+        review = pathlib.Path(tmp, "review.json")
+        findings_format.write(str(review), codex_findings.document(
+            (FIXTURES / "review-two-findings.md").read_text(encoding="utf-8"), WORKSPACE))
         out, state = pathlib.Path(tmp, "out"), pathlib.Path(tmp, "state.json")
         out.touch()
         base = {
             "GITHUB_REPOSITORY": "o/r", "PR_NUMBER": "1", "GH_TOKEN": "t", "HEAD_SHA": SHA,
             "BASE_REF": "origin/main", "STATE_FILE": str(state), "GITHUB_OUTPUT": str(out),
-            "REVIEW_FILE": str(review), "REVIEW_WORKSPACE": WORKSPACE, "RUNNER_TEMP": tmp,
+            "REVIEW_JSON": str(review), "RUNNER_TEMP": tmp,
             "POST_MODE": "review", "HIDE_PREVIOUS": "true", "RESOLVE_FIXED_THREADS": "true",
             "MODEL": "gpt-6.1-sol", "REASONING_EFFORT": "medium", "PROVIDER": "openai",
         }

@@ -16,6 +16,10 @@ on:
         description: "Skip the review when this commit already has a Codex review with the same settings; a note links to it instead. `@gpt review force` overrides it."
         type: boolean
         default: true
+      engine:
+        description: "Reviewer name used in the concurrency group and passed to the action. Only `codex` is supported in this version."
+        type: string
+        default: codex
       label:
         description: "Label that requests a review when added to a pull request. Empty turns label triggers off."
         type: string
@@ -179,7 +183,7 @@ jobs:
     runs-on: ${{ startsWith(inputs.runs-on, '[') && fromJSON(inputs.runs-on) || inputs.runs-on }}
     timeout-minutes: ${{ inputs.timeout-minutes }}
     concurrency:
-      group: codex-review-${{ needs.trigger.outputs.pr-number }}
+      group: ${{ inputs.engine }}-review-${{ needs.trigger.outputs.pr-number }}
       cancel-in-progress: true
     permissions:
       contents: read
@@ -227,6 +231,7 @@ jobs:
         id: codex
         uses: ./codex-pr-review-action
         with:
+          engine: ${{ inputs.engine }}
           provider: ${{ needs.trigger.outputs.provider }}
           reasoning-effort: ${{ needs.trigger.outputs.effort }}
           model: ${{ inputs.model }}
