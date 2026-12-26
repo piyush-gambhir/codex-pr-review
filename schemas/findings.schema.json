@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Review findings",
+  "description": "One reviewer's result for a pull request: a prose summary and the findings it reported. Every reviewer produces this and scripts/publish_review.py consumes it. scripts/findings.py checks the same rules without a JSON Schema library, and it is what enforces limits such as minLength and minimum, since some model providers ignore them when generating output.",
+  "type": "object",
+  "required": ["summary", "findings"],
+  "additionalProperties": false,
+  "properties": {
+    "summary": {
+      "type": "string",
+      "description": "Markdown shown above the issues table. When nothing could be parsed as a finding, the reviewer's whole answer goes here so a review is never silently dropped."
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": ["priority", "title", "path", "start", "end", "body", "suggestion"],
+      "additionalProperties": false,
+      "properties": {
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "0 is the most severe (P0), 3 the least (P3). Must be a JSON integer: 1.0 is rejected."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One line naming the problem."
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "File path relative to the reviewed directory, with no leading slash."
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "First line of the finding in the new version of the file. Must be a JSON integer: 4.0 is rejected."
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Last line of the finding; equal to start for a single line. Must be a JSON integer: 4.0 is rejected."
+        },
+        "body": {
+          "type": "string",
+          "description": "Markdown explanation of the problem."
+        },
+        "suggestion": {
+          "type": "string",
+          "description": "Replacement code for lines start to end, without a code fence; an empty string when there is no suggested fix."
+        }
+      }
+    }
+  }
+}

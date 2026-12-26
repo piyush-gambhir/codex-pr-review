@@ -1,0 +1,656 @@
+{
+ "empty": {
+  "calls": [],
+  "code": 1,
+  "findings-file": null,
+  "health-file": null,
+  "outputs": null,
+  "stdout": "::error::Codex produced an empty review.\n",
+  "step-summary": null,
+  "summary-file": null
+ },
+ "full-merged-comment-excluded": {
+  "calls": [
+   [
+    "GET",
+    "/repos/o/r/issues/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/issues/1/comments",
+    {
+     "body": "<!-- codex-pr-review -->\n\n## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 80/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 1 issue to address (1 P1)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| **Health** | **80 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nFull review: 3 changed file(s) in 2 shard(s), 2 pass(es).\n\n- **src (2 files)**: The pricing helpers mis-handle discounts and empty carts.\n\n**Across areas:** The coupon API changed without its callers.\n\nNot reviewed: lib (1 file) (no answer within 10 minute(s)).\n\n|  | Priority | Issue | Location |\n|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Convert the percentage to a fraction <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/suggestion.svg\" width=\"16\" height=\"16\" alt=\"Suggested fix\"> | [`src/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L16) |\n\n**Details** (click to expand)\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> <b>P1</b> \u00b7 Convert the percentage to a fraction \u00b7 <code>src/pricing.ts:16</code></summary>\n\n[`src/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L16)\n\nFor a 10% discount this returns a negative total.\n\n**Suggested fix**\n\n```\n  const discounted = subtotal - subtotal * (percent / 100);\n```\n\n</details>\n\n<sub>1 finding outside the reviewed paths not shown.</sub>\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n\n<!-- codex-pr-review-state {\"v\":1,\"sha\":\"0123456789abcdef0123456789abcdef01234567\",\"findings\":[{\"fp\":\"09665a87a16b\",\"pri\":1,\"path\":\"src/pricing.ts\",\"line\":16,\"title\":\"Convert the percentage to a fraction\"}],\"cfg\":\"327dd5240173\",\"vd\":\"changes-requested\",\"hs\":80} -->"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/labels",
+    {
+     "color": "d93f0b",
+     "description": "Codex review: changes requested",
+     "name": "codex: changes-requested"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/issues/1/labels",
+    {
+     "labels": [
+      "codex: changes-requested"
+     ]
+    },
+    null
+   ]
+  ],
+  "code": 0,
+  "findings-file": "[\n  {\n    \"priority\": 1,\n    \"title\": \"Convert the percentage to a fraction\",\n    \"path\": \"src/pricing.ts\",\n    \"start\": 16,\n    \"end\": 16,\n    \"body\": \"For a 10% discount this returns a negative total.\",\n    \"suggestion\": \"  const discounted = subtotal - subtotal * (percent / 100);\",\n    \"fingerprint\": \"09665a87a16b\"\n  }\n]",
+  "health-file": "{\"verdict\": \"changes-requested\", \"score\": 80, \"confidence\": \"high\", \"reason\": \"one pass over the whole diff\", \"deductions\": [[\"1 P1 finding\", 20]], \"capped\": false, \"previous-score\": null, \"previous-verdict\": \"\"}",
+  "outputs": "findings-count=1\nhighest-priority=P1\nfindings-file=$TMP/codex-review-findings.json\nfiltered-count=0\nresolved-count=0\npath-filtered-count=1\nverdict=changes-requested\nhealth-score=80\nconfidence=high\nhealth-trend=\nposted=true\nlabel=codex: changes-requested\n",
+  "stdout": "Parsed 2 finding(s); 1 at P3 or above.\nDropped 1 finding(s) outside include-paths/exclude-paths.\nVerdict: Changes requested \u00b7 Health 80/100 \u00b7 Confidence: high (one pass over the whole diff)\nHid 0 earlier Codex comment(s).\nPosted comment with 1 finding.\nLabelled `codex: changes-requested`.\n",
+  "step-summary": "## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 80/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 1 issue to address (1 P1)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| **Health** | **80 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nFull review: 3 changed file(s) in 2 shard(s), 2 pass(es).\n\n- **src (2 files)**: The pricing helpers mis-handle discounts and empty carts.\n\n**Across areas:** The coupon API changed without its callers.\n\nNot reviewed: lib (1 file) (no answer within 10 minute(s)).\n\n|  | Priority | Issue | Location |\n|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Convert the percentage to a fraction <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/suggestion.svg\" width=\"16\" height=\"16\" alt=\"Suggested fix\"> | [`src/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L16) |\n\n**Details** (click to expand)\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> <b>P1</b> \u00b7 Convert the percentage to a fraction \u00b7 <code>src/pricing.ts:16</code></summary>\n\n[`src/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L16)\n\nFor a 10% discount this returns a negative total.\n\n**Suggested fix**\n\n```\n  const discounted = subtotal - subtotal * (percent / 100);\n```\n\n</details>\n\n<sub>1 finding outside the reviewed paths not shown.</sub>\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n",
+  "summary-file": "Full review: 3 changed file(s) in 2 shard(s), 2 pass(es).\n\n- **src (2 files)**: The pricing helpers mis-handle discounts and empty carts.\n\n**Across areas:** The coupon API changed without its callers.\n\nNot reviewed: lib (1 file) (no answer within 10 minute(s))."
+ },
+ "full-merged-review": {
+  "calls": [
+   [
+    "GET",
+    "/repos/o/r/issues/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/files?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/pulls/1/reviews",
+    {
+     "body": "<!-- codex-pr-review -->\n\n## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 75/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 2 issues to address (1 P1, 1 P2)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| 1 P2 finding | -5 |\n| **Health** | **75 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nFull review: 3 changed file(s) in 2 shard(s), 2 pass(es).\n\n- **src (2 files)**: The pricing helpers mis-handle discounts and empty carts.\n\n**Across areas:** The coupon API changed without its callers.\n\nNot reviewed: lib (1 file) (no answer within 10 minute(s)).\n\n|  | Priority | Issue | Location | Where |\n|---|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Convert the percentage to a fraction <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/suggestion.svg\" width=\"16\" height=\"16\" alt=\"Suggested fix\"> | [`src/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L16) | <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/inline.svg\" width=\"16\" height=\"16\" alt=\"Commented inline on the diff\"> Inline |\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> | P2 | Update callers of applyCoupon | [`src/cart.ts:40-44`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/cart.ts#L40-L44) | <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/inline.svg\" width=\"16\" height=\"16\" alt=\"Commented inline on the diff\"> Inline |\n\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n\n<!-- codex-pr-review-state {\"v\":1,\"sha\":\"0123456789abcdef0123456789abcdef01234567\",\"findings\":[{\"fp\":\"09665a87a16b\",\"pri\":1,\"path\":\"src/pricing.ts\",\"line\":16,\"title\":\"Convert the percentage to a fraction\"},{\"fp\":\"d4302469b0e6\",\"pri\":2,\"path\":\"src/cart.ts\",\"line\":40,\"title\":\"Update callers of applyCoupon\"}],\"cfg\":\"75e5557d43f1\",\"vd\":\"changes-requested\",\"hs\":75} -->",
+     "comments": [
+      {
+       "body": "<img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> **P1 \u00b7 Convert the percentage to a fraction**\n\nFor a 10% discount this returns a negative total.\n\n```suggestion\n  const discounted = subtotal - subtotal * (percent / 100);\n```\n\n<sub>Codex review \u00b7 [`src/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L16)</sub>\n<!-- codex-pr-review-finding 09665a87a16b -->\n<!-- codex-pr-review -->",
+       "line": 16,
+       "path": "src/pricing.ts",
+       "side": "RIGHT"
+      },
+      {
+       "body": "<img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> **P2 \u00b7 Update callers of applyCoupon**\n\n`applyCoupon` now takes cents, but `cart.ts` still passes dollars:\n\n```ts\napplyCoupon(total / 100)\n```\n\n<sub>Codex review \u00b7 [`src/cart.ts:40-44`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/cart.ts#L40-L44)</sub>\n<!-- codex-pr-review-finding d4302469b0e6 -->\n<!-- codex-pr-review -->",
+       "line": 44,
+       "path": "src/cart.ts",
+       "side": "RIGHT",
+       "start_line": 40,
+       "start_side": "RIGHT"
+      }
+     ],
+     "commit_id": "0123456789abcdef0123456789abcdef01234567",
+     "event": "COMMENT"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/labels",
+    {
+     "color": "d93f0b",
+     "description": "Codex review: changes requested",
+     "name": "codex: changes-requested"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/issues/1/labels",
+    {
+     "labels": [
+      "codex: changes-requested"
+     ]
+    },
+    null
+   ]
+  ],
+  "code": 0,
+  "findings-file": "[\n  {\n    \"priority\": 1,\n    \"title\": \"Convert the percentage to a fraction\",\n    \"path\": \"src/pricing.ts\",\n    \"start\": 16,\n    \"end\": 16,\n    \"body\": \"For a 10% discount this returns a negative total.\",\n    \"suggestion\": \"  const discounted = subtotal - subtotal * (percent / 100);\",\n    \"fingerprint\": \"09665a87a16b\"\n  },\n  {\n    \"priority\": 2,\n    \"title\": \"Update callers of applyCoupon\",\n    \"path\": \"src/cart.ts\",\n    \"start\": 40,\n    \"end\": 44,\n    \"body\": \"`applyCoupon` now takes cents, but `cart.ts` still passes dollars:\\n\\n```ts\\napplyCoupon(total / 100)\\n```\",\n    \"suggestion\": \"\",\n    \"fingerprint\": \"d4302469b0e6\"\n  }\n]",
+  "health-file": "{\"verdict\": \"changes-requested\", \"score\": 75, \"confidence\": \"high\", \"reason\": \"one pass over the whole diff\", \"deductions\": [[\"1 P1 finding\", 20], [\"1 P2 finding\", 5]], \"capped\": false, \"previous-score\": null, \"previous-verdict\": \"\"}",
+  "outputs": "findings-count=2\nhighest-priority=P1\nfindings-file=$TMP/codex-review-findings.json\nfiltered-count=0\nresolved-count=0\npath-filtered-count=0\nverdict=changes-requested\nhealth-score=75\nconfidence=high\nhealth-trend=\nposted=true\nlabel=codex: changes-requested\n",
+  "stdout": "Parsed 2 finding(s); 2 at P3 or above.\nVerdict: Changes requested \u00b7 Health 75/100 \u00b7 Confidence: high (one pass over the whole diff)\nHid 0 earlier Codex comment(s).\nPosted review (COMMENT): 2 issues, 2 inline.\nLabelled `codex: changes-requested`.\n",
+  "step-summary": "## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 75/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 2 issues to address (1 P1, 1 P2)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| 1 P2 finding | -5 |\n| **Health** | **75 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nFull review: 3 changed file(s) in 2 shard(s), 2 pass(es).\n\n- **src (2 files)**: The pricing helpers mis-handle discounts and empty carts.\n\n**Across areas:** The coupon API changed without its callers.\n\nNot reviewed: lib (1 file) (no answer within 10 minute(s)).\n\n|  | Priority | Issue | Location |\n|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Convert the percentage to a fraction <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/suggestion.svg\" width=\"16\" height=\"16\" alt=\"Suggested fix\"> | [`src/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L16) |\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> | P2 | Update callers of applyCoupon | [`src/cart.ts:40-44`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/cart.ts#L40-L44) |\n\n**Details** (click to expand)\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> <b>P1</b> \u00b7 Convert the percentage to a fraction \u00b7 <code>src/pricing.ts:16</code></summary>\n\n[`src/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L16)\n\nFor a 10% discount this returns a negative total.\n\n**Suggested fix**\n\n```\n  const discounted = subtotal - subtotal * (percent / 100);\n```\n\n</details>\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> <b>P2</b> \u00b7 Update callers of applyCoupon \u00b7 <code>src/cart.ts:40-44</code></summary>\n\n[`src/cart.ts:40-44`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/cart.ts#L40-L44)\n\n`applyCoupon` now takes cents, but `cart.ts` still passes dollars:\n\n```ts\napplyCoupon(total / 100)\n```\n\n</details>\n\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n",
+  "summary-file": "Full review: 3 changed file(s) in 2 shard(s), 2 pass(es).\n\n- **src (2 files)**: The pricing helpers mis-handle discounts and empty carts.\n\n**Across areas:** The coupon API changed without its callers.\n\nNot reviewed: lib (1 file) (no answer within 10 minute(s))."
+ },
+ "line-0-next-to-valid": {
+  "calls": [
+   [
+    "GET",
+    "/repos/o/r/issues/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/files?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/pulls/1/reviews",
+    {
+     "body": "<!-- codex-pr-review -->\n\n## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 80/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 1 issue to address (1 P1)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| **Health** | **80 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nTwo notes.\n\n|  | Priority | Issue | Location | Where |\n|---|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Guard the empty cart | [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15) | <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/inline.svg\" width=\"16\" height=\"16\" alt=\"Commented inline on the diff\"> Inline |\n\n<sub>1 lower-priority finding below P3 not shown.</sub>\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n\n<!-- codex-pr-review-state {\"v\":1,\"sha\":\"0123456789abcdef0123456789abcdef01234567\",\"findings\":[{\"fp\":\"4422b9fcf127\",\"pri\":1,\"path\":\"src/pricing.ts\",\"line\":15,\"title\":\"Guard the empty cart\"}],\"cfg\":\"75e5557d43f1\",\"vd\":\"changes-requested\",\"hs\":80} -->",
+     "comments": [
+      {
+       "body": "<img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> **P1 \u00b7 Guard the empty cart**\n\nDivides by zero.\n\n<sub>Codex review \u00b7 [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15)</sub>\n<!-- codex-pr-review-finding 4422b9fcf127 -->\n<!-- codex-pr-review -->",
+       "line": 15,
+       "path": "src/pricing.ts",
+       "side": "RIGHT"
+      }
+     ],
+     "commit_id": "0123456789abcdef0123456789abcdef01234567",
+     "event": "COMMENT"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/labels",
+    {
+     "color": "d93f0b",
+     "description": "Codex review: changes requested",
+     "name": "codex: changes-requested"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/issues/1/labels",
+    {
+     "labels": [
+      "codex: changes-requested"
+     ]
+    },
+    null
+   ]
+  ],
+  "code": 0,
+  "findings-file": "[\n  {\n    \"priority\": 1,\n    \"title\": \"Guard the empty cart\",\n    \"path\": \"src/pricing.ts\",\n    \"start\": 15,\n    \"end\": 15,\n    \"body\": \"Divides by zero.\",\n    \"suggestion\": \"\",\n    \"fingerprint\": \"4422b9fcf127\"\n  }\n]",
+  "health-file": "{\"verdict\": \"changes-requested\", \"score\": 80, \"confidence\": \"high\", \"reason\": \"one pass over the whole diff\", \"deductions\": [[\"1 P1 finding\", 20]], \"capped\": false, \"previous-score\": null, \"previous-verdict\": \"\"}",
+  "outputs": "findings-count=1\nhighest-priority=P1\nfindings-file=$TMP/codex-review-findings.json\nfiltered-count=1\nresolved-count=0\npath-filtered-count=0\nverdict=changes-requested\nhealth-score=80\nconfidence=high\nhealth-trend=\nposted=true\nlabel=codex: changes-requested\n",
+  "stdout": "Parsed 2 finding(s); 1 at P3 or above.\nVerdict: Changes requested \u00b7 Health 80/100 \u00b7 Confidence: high (one pass over the whole diff)\nHid 0 earlier Codex comment(s).\nPosted review (COMMENT): 1 issue, 1 inline.\nLabelled `codex: changes-requested`.\n",
+  "step-summary": "## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 80/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 1 issue to address (1 P1)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| **Health** | **80 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nTwo notes.\n\n|  | Priority | Issue | Location |\n|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Guard the empty cart | [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15) |\n\n**Details** (click to expand)\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> <b>P1</b> \u00b7 Guard the empty cart \u00b7 <code>src/pricing.ts:15</code></summary>\n\n[`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15)\n\nDivides by zero.\n\n</details>\n\n<sub>1 lower-priority finding below P3 not shown.</sub>\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n",
+  "summary-file": "Two notes."
+ },
+ "no-findings": {
+  "calls": [
+   [
+    "GET",
+    "/repos/o/r/issues/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/issues/1/comments",
+    {
+     "body": "<!-- codex-pr-review -->\n\n## Codex review\n\n> [!TIP]\n> **Ready to merge** \u00b7 Health 100/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> No issues found. \u00b7 1 resolved\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| **Health** | **100 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nNo issues found in the changes.\n\n**Resolved since last review (1)**\n\n- <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/resolved.svg\" width=\"16\" height=\"16\" alt=\"Resolved\"> ~~Handle zero units~~ \u00b7 [`src/pricing.ts:15`](https://github.com/o/r/blob/fedcba9876543210fedcba9876543210fedcba98/src/pricing.ts#L15)\n\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n\n<!-- codex-pr-review-state {\"v\":1,\"sha\":\"0123456789abcdef0123456789abcdef01234567\",\"findings\":[],\"cfg\":\"75e5557d43f1\",\"vd\":\"ready\",\"hs\":100} -->"
+    },
+    null
+   ],
+   [
+    "POST",
+    "",
+    {
+     "query": "\nquery($owner: String!, $name: String!, $number: Int!, $cursor: String) {\n  repository(owner: $owner, name: $name) {\n    pullRequest(number: $number) {\n      reviewThreads(first: 100, after: $cursor) {\n        pageInfo { hasNextPage endCursor }\n        nodes { id isResolved comments(first: 1) { nodes { body } } }\n      }\n    }\n  }\n}\n",
+     "variables": {
+      "cursor": null,
+      "name": "r",
+      "number": 1,
+      "owner": "o"
+     }
+    },
+    "https://api.github.com/graphql"
+   ],
+   [
+    "POST",
+    "/repos/o/r/labels",
+    {
+     "color": "0e8a16",
+     "description": "Codex review: ready to merge",
+     "name": "codex: ready"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/issues/1/labels",
+    {
+     "labels": [
+      "codex: ready"
+     ]
+    },
+    null
+   ]
+  ],
+  "code": 0,
+  "findings-file": "[]",
+  "health-file": "{\"verdict\": \"ready\", \"score\": 100, \"confidence\": \"high\", \"reason\": \"one pass over the whole diff\", \"deductions\": [], \"capped\": false, \"previous-score\": null, \"previous-verdict\": \"\"}",
+  "outputs": "findings-count=0\nhighest-priority=\nfindings-file=$TMP/codex-review-findings.json\nfiltered-count=0\nresolved-count=1\npath-filtered-count=0\nverdict=ready\nhealth-score=100\nconfidence=high\nhealth-trend=\nposted=true\nlabel=codex: ready\n",
+  "stdout": "Parsed 0 finding(s); 0 at P3 or above.\nSince fedcba9: 1 resolved, 0 still open, 0 not re-checked.\nVerdict: Ready to merge \u00b7 Health 100/100 \u00b7 Confidence: high (one pass over the whole diff)\nHid 0 earlier Codex comment(s).\nPosted comment with 0 findings.\nResolved 0 fixed thread(s).\nLabelled `codex: ready`.\n",
+  "step-summary": "## Codex review\n\n> [!TIP]\n> **Ready to merge** \u00b7 Health 100/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> No issues found. \u00b7 1 resolved\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| **Health** | **100 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nNo issues found in the changes.\n\n**Resolved since last review (1)**\n\n- <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/resolved.svg\" width=\"16\" height=\"16\" alt=\"Resolved\"> ~~Handle zero units~~ \u00b7 [`src/pricing.ts:15`](https://github.com/o/r/blob/fedcba9876543210fedcba9876543210fedcba98/src/pricing.ts#L15)\n\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n",
+  "summary-file": "No issues found in the changes."
+ },
+ "p7-next-to-valid": {
+  "calls": [
+   [
+    "GET",
+    "/repos/o/r/issues/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/files?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/pulls/1/reviews",
+    {
+     "body": "<!-- codex-pr-review -->\n\n## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 80/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 1 issue to address (1 P1)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| **Health** | **80 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nTwo notes.\n\n|  | Priority | Issue | Location | Where |\n|---|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Guard the empty cart | [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15) | <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/inline.svg\" width=\"16\" height=\"16\" alt=\"Commented inline on the diff\"> Inline |\n\n<sub>1 lower-priority finding below P3 not shown.</sub>\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n\n<!-- codex-pr-review-state {\"v\":1,\"sha\":\"0123456789abcdef0123456789abcdef01234567\",\"findings\":[{\"fp\":\"4422b9fcf127\",\"pri\":1,\"path\":\"src/pricing.ts\",\"line\":15,\"title\":\"Guard the empty cart\"}],\"cfg\":\"75e5557d43f1\",\"vd\":\"changes-requested\",\"hs\":80} -->",
+     "comments": [
+      {
+       "body": "<img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> **P1 \u00b7 Guard the empty cart**\n\nDivides by zero.\n\n<sub>Codex review \u00b7 [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15)</sub>\n<!-- codex-pr-review-finding 4422b9fcf127 -->\n<!-- codex-pr-review -->",
+       "line": 15,
+       "path": "src/pricing.ts",
+       "side": "RIGHT"
+      }
+     ],
+     "commit_id": "0123456789abcdef0123456789abcdef01234567",
+     "event": "COMMENT"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/labels",
+    {
+     "color": "d93f0b",
+     "description": "Codex review: changes requested",
+     "name": "codex: changes-requested"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/issues/1/labels",
+    {
+     "labels": [
+      "codex: changes-requested"
+     ]
+    },
+    null
+   ]
+  ],
+  "code": 0,
+  "findings-file": "[\n  {\n    \"priority\": 1,\n    \"title\": \"Guard the empty cart\",\n    \"path\": \"src/pricing.ts\",\n    \"start\": 15,\n    \"end\": 15,\n    \"body\": \"Divides by zero.\",\n    \"suggestion\": \"\",\n    \"fingerprint\": \"4422b9fcf127\"\n  }\n]",
+  "health-file": "{\"verdict\": \"changes-requested\", \"score\": 80, \"confidence\": \"high\", \"reason\": \"one pass over the whole diff\", \"deductions\": [[\"1 P1 finding\", 20]], \"capped\": false, \"previous-score\": null, \"previous-verdict\": \"\"}",
+  "outputs": "findings-count=1\nhighest-priority=P1\nfindings-file=$TMP/codex-review-findings.json\nfiltered-count=1\nresolved-count=0\npath-filtered-count=0\nverdict=changes-requested\nhealth-score=80\nconfidence=high\nhealth-trend=\nposted=true\nlabel=codex: changes-requested\n",
+  "stdout": "Parsed 2 finding(s); 1 at P3 or above.\nVerdict: Changes requested \u00b7 Health 80/100 \u00b7 Confidence: high (one pass over the whole diff)\nHid 0 earlier Codex comment(s).\nPosted review (COMMENT): 1 issue, 1 inline.\nLabelled `codex: changes-requested`.\n",
+  "step-summary": "## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 80/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 1 issue to address (1 P1)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| **Health** | **80 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nTwo notes.\n\n|  | Priority | Issue | Location |\n|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Guard the empty cart | [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15) |\n\n**Details** (click to expand)\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> <b>P1</b> \u00b7 Guard the empty cart \u00b7 <code>src/pricing.ts:15</code></summary>\n\n[`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15)\n\nDivides by zero.\n\n</details>\n\n<sub>1 lower-priority finding below P3 not shown.</sub>\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n",
+  "summary-file": "Two notes."
+ },
+ "prefixed-comment-filtered": {
+  "calls": [
+   [
+    "GET",
+    "/repos/o/r/issues/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/issues/1/comments",
+    {
+     "body": "<!-- codex-pr-review -->\n\n## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 75/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 2 issues to address (1 P1, 1 P2)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| 1 P2 finding | -5 |\n| **Health** | **75 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nThe discount calculation produces incorrect totals for valid percentages, and the average calculation returns NaN for empty carts. Both behaviors were reproduced with the added formulas.\n\n|  | Priority | Issue | Location |\n|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | ZEBRA Convert the percentage to a fraction before applying it | [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15) |\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> | P2 | ZEBRA Handle zero units before calculating the average | [`src/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L22) |\n\n**Details** (click to expand)\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> <b>P1</b> \u00b7 ZEBRA Convert the percentage to a fraction before applying it \u00b7 <code>src/pricing.ts:15</code></summary>\n\n[`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15)\n\nFor a 1000-cent subtotal and a 10% discount, this returns 0 instead of 900: multiplying by `percent` directly subtracts ten times the subtotal. Every discount of at least 1% makes a positive subtotal free after clamping. Divide `percent` by 100 before multiplying.\n\n</details>\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> <b>P2</b> \u00b7 ZEBRA Handle zero units before calculating the average \u00b7 <code>src/pricing.ts:22</code></summary>\n\n[`src/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L22)\n\nFor an empty cart or a cart containing only zero-quantity items, `units` is zero and this calculation returns `NaN`. Guard the zero-unit case and return a defined result or raise an explicit error rather than exposing an invalid numeric price.\n\n</details>\n\n<sub>1 lower-priority finding below P2 not shown.</sub>\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n\n<!-- codex-pr-review-state {\"v\":1,\"sha\":\"0123456789abcdef0123456789abcdef01234567\",\"findings\":[{\"fp\":\"2965c132d419\",\"pri\":1,\"path\":\"src/pricing.ts\",\"line\":15,\"title\":\"ZEBRA Convert the percentage to a fraction before applying it\"},{\"fp\":\"6e1228638b8a\",\"pri\":2,\"path\":\"src/pricing.ts\",\"line\":22,\"title\":\"ZEBRA Handle zero units before calculating the average\"}],\"cfg\":\"1d0c72f6d221\",\"vd\":\"changes-requested\",\"hs\":75} -->"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/labels",
+    {
+     "color": "d93f0b",
+     "description": "Codex review: changes requested",
+     "name": "codex: changes-requested"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/issues/1/labels",
+    {
+     "labels": [
+      "codex: changes-requested"
+     ]
+    },
+    null
+   ]
+  ],
+  "code": 0,
+  "findings-file": "[\n  {\n    \"priority\": 1,\n    \"title\": \"ZEBRA Convert the percentage to a fraction before applying it\",\n    \"path\": \"src/pricing.ts\",\n    \"start\": 15,\n    \"end\": 15,\n    \"body\": \"For a 1000-cent subtotal and a 10% discount, this returns 0 instead of 900: multiplying by `percent` directly subtracts ten times the subtotal. Every discount of at least 1% makes a positive subtotal free after clamping. Divide `percent` by 100 before multiplying.\",\n    \"suggestion\": \"\",\n    \"fingerprint\": \"2965c132d419\"\n  },\n  {\n    \"priority\": 2,\n    \"title\": \"ZEBRA Handle zero units before calculating the average\",\n    \"path\": \"src/pricing.ts\",\n    \"start\": 22,\n    \"end\": 22,\n    \"body\": \"For an empty cart or a cart containing only zero-quantity items, `units` is zero and this calculation returns `NaN`. Guard the zero-unit case and return a defined result or raise an explicit error rather than exposing an invalid numeric price.\",\n    \"suggestion\": \"\",\n    \"fingerprint\": \"6e1228638b8a\"\n  }\n]",
+  "health-file": "{\"verdict\": \"changes-requested\", \"score\": 75, \"confidence\": \"high\", \"reason\": \"one pass over the whole diff\", \"deductions\": [[\"1 P1 finding\", 20], [\"1 P2 finding\", 5]], \"capped\": false, \"previous-score\": null, \"previous-verdict\": \"\"}",
+  "outputs": "findings-count=2\nhighest-priority=P1\nfindings-file=$TMP/codex-review-findings.json\nfiltered-count=1\nresolved-count=0\npath-filtered-count=0\nverdict=changes-requested\nhealth-score=75\nconfidence=high\nhealth-trend=\nposted=true\nlabel=codex: changes-requested\n",
+  "stdout": "Parsed 3 finding(s); 2 at P2 or above.\nVerdict: Changes requested \u00b7 Health 75/100 \u00b7 Confidence: high (one pass over the whole diff)\nHid 0 earlier Codex comment(s).\nPosted comment with 2 findings.\nLabelled `codex: changes-requested`.\n",
+  "step-summary": "## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 75/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 2 issues to address (1 P1, 1 P2)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| 1 P2 finding | -5 |\n| **Health** | **75 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nThe discount calculation produces incorrect totals for valid percentages, and the average calculation returns NaN for empty carts. Both behaviors were reproduced with the added formulas.\n\n|  | Priority | Issue | Location |\n|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | ZEBRA Convert the percentage to a fraction before applying it | [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15) |\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> | P2 | ZEBRA Handle zero units before calculating the average | [`src/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L22) |\n\n**Details** (click to expand)\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> <b>P1</b> \u00b7 ZEBRA Convert the percentage to a fraction before applying it \u00b7 <code>src/pricing.ts:15</code></summary>\n\n[`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15)\n\nFor a 1000-cent subtotal and a 10% discount, this returns 0 instead of 900: multiplying by `percent` directly subtracts ten times the subtotal. Every discount of at least 1% makes a positive subtotal free after clamping. Divide `percent` by 100 before multiplying.\n\n</details>\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> <b>P2</b> \u00b7 ZEBRA Handle zero units before calculating the average \u00b7 <code>src/pricing.ts:22</code></summary>\n\n[`src/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L22)\n\nFor an empty cart or a cart containing only zero-quantity items, `units` is zero and this calculation returns `NaN`. Guard the zero-unit case and return a defined result or raise an explicit error rather than exposing an invalid numeric price.\n\n</details>\n\n<sub>1 lower-priority finding below P2 not shown.</sub>\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n",
+  "summary-file": "The discount calculation produces incorrect totals for valid percentages, and the average calculation returns NaN for empty carts. Both behaviors were reproduced with the added formulas."
+ },
+ "suggestions-review-plain-blocks": {
+  "calls": [
+   [
+    "GET",
+    "/repos/o/r/issues/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/files?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/pulls/1/reviews",
+    {
+     "body": "<!-- codex-pr-review -->\n\n## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 70/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 3 issues to address (1 P1, 2 P2)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| 2 P2 findings | -10 |\n| **Health** | **70 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nThe patch introduces three pricing bugs and should not be considered correct.\n\n| Priority | Issue | Location | Where |\n|---|---|---|---|\n| P1 | Convert the percentage to a fraction <sub>(suggested fix)</sub> | [`e2e/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L16) | Inline |\n| P2 | Handle zero units before calculating the average | [`e2e/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L22) | Below |\n| P2 | Sort prices ascending to return the cheapest item <sub>(suggested fix)</sub> | [`e2e/pricing.ts:26`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L26) | Below |\n\n**Details**\n\n<details>\n<summary><b>P2</b> \u00b7 Handle zero units before calculating the average \u00b7 <code>e2e/pricing.ts:22</code></summary>\n\n[`e2e/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L22)\n\nAn empty array or a cart containing only zero-quantity items produces `0 / 0`, returning `NaN` rather than a usable price. Handle `units === 0` explicitly with a defined fallback or error.\n\n</details>\n\n<details>\n<summary><b>P2</b> \u00b7 Sort prices ascending to return the cheapest item \u00b7 <code>e2e/pricing.ts:26</code></summary>\n\n[`e2e/pricing.ts:26`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L26)\n\nFor items with different unit prices, the descending comparator puts the most expensive item first, so this function returns the opposite of its intended result.\n\n**Suggested fix**\n\n```\n  return [...items].sort((a, b) => a.unitPriceCents - b.unitPriceCents)[0];\n```\n\n</details>\n\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n\n<!-- codex-pr-review-state {\"v\":1,\"sha\":\"0123456789abcdef0123456789abcdef01234567\",\"findings\":[{\"fp\":\"68ddb89b976c\",\"pri\":1,\"path\":\"e2e/pricing.ts\",\"line\":16,\"title\":\"Convert the percentage to a fraction\"},{\"fp\":\"fde7d65b3506\",\"pri\":2,\"path\":\"e2e/pricing.ts\",\"line\":22,\"title\":\"Handle zero units before calculating the average\"},{\"fp\":\"000cb9887ad3\",\"pri\":2,\"path\":\"e2e/pricing.ts\",\"line\":26,\"title\":\"Sort prices ascending to return the cheapest item\"}],\"cfg\":\"e52557c51970\",\"vd\":\"changes-requested\",\"hs\":70} -->",
+     "comments": [
+      {
+       "body": "**P1 \u00b7 Convert the percentage to a fraction**\n\nFor a 1,000-cent subtotal and a 10% discount, this calculates a negative total that is clamped to zero instead of returning 900 cents. Divide the percentage by 100 before applying it.\n\n**Suggested fix**\n\n```\n  const discounted = subtotal - subtotal * (percent / 100);\n```\n\n<sub>Codex review \u00b7 [`e2e/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L16)</sub>\n<!-- codex-pr-review-finding 68ddb89b976c -->\n<!-- codex-pr-review -->",
+       "line": 16,
+       "path": "e2e/pricing.ts",
+       "side": "RIGHT"
+      }
+     ],
+     "commit_id": "0123456789abcdef0123456789abcdef01234567",
+     "event": "COMMENT"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/labels",
+    {
+     "color": "d93f0b",
+     "description": "Codex review: changes requested",
+     "name": "codex: changes-requested"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/issues/1/labels",
+    {
+     "labels": [
+      "codex: changes-requested"
+     ]
+    },
+    null
+   ]
+  ],
+  "code": 0,
+  "findings-file": "[\n  {\n    \"priority\": 1,\n    \"title\": \"Convert the percentage to a fraction\",\n    \"path\": \"e2e/pricing.ts\",\n    \"start\": 16,\n    \"end\": 16,\n    \"body\": \"For a 1,000-cent subtotal and a 10% discount, this calculates a negative total that is clamped to zero instead of returning 900 cents. Divide the percentage by 100 before applying it.\",\n    \"suggestion\": \"  const discounted = subtotal - subtotal * (percent / 100);\",\n    \"fingerprint\": \"68ddb89b976c\"\n  },\n  {\n    \"priority\": 2,\n    \"title\": \"Handle zero units before calculating the average\",\n    \"path\": \"e2e/pricing.ts\",\n    \"start\": 22,\n    \"end\": 22,\n    \"body\": \"An empty array or a cart containing only zero-quantity items produces `0 / 0`, returning `NaN` rather than a usable price. Handle `units === 0` explicitly with a defined fallback or error.\",\n    \"suggestion\": \"\",\n    \"fingerprint\": \"fde7d65b3506\"\n  },\n  {\n    \"priority\": 2,\n    \"title\": \"Sort prices ascending to return the cheapest item\",\n    \"path\": \"e2e/pricing.ts\",\n    \"start\": 26,\n    \"end\": 26,\n    \"body\": \"For items with different unit prices, the descending comparator puts the most expensive item first, so this function returns the opposite of its intended result.\",\n    \"suggestion\": \"  return [...items].sort((a, b) => a.unitPriceCents - b.unitPriceCents)[0];\",\n    \"fingerprint\": \"000cb9887ad3\"\n  }\n]",
+  "health-file": "{\"verdict\": \"changes-requested\", \"score\": 70, \"confidence\": \"high\", \"reason\": \"one pass over the whole diff\", \"deductions\": [[\"1 P1 finding\", 20], [\"2 P2 findings\", 10]], \"capped\": false, \"previous-score\": null, \"previous-verdict\": \"\"}",
+  "outputs": "findings-count=3\nhighest-priority=P1\nfindings-file=$TMP/codex-review-findings.json\nfiltered-count=0\nresolved-count=0\npath-filtered-count=0\nverdict=changes-requested\nhealth-score=70\nconfidence=high\nhealth-trend=\nposted=true\nlabel=codex: changes-requested\n",
+  "stdout": "Parsed 3 finding(s); 3 at P3 or above.\nVerdict: Changes requested \u00b7 Health 70/100 \u00b7 Confidence: high (one pass over the whole diff)\nHid 0 earlier Codex comment(s).\nPosted review (COMMENT): 3 issues, 1 inline.\nLabelled `codex: changes-requested`.\n",
+  "step-summary": "## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 70/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 3 issues to address (1 P1, 2 P2)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| 2 P2 findings | -10 |\n| **Health** | **70 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nThe patch introduces three pricing bugs and should not be considered correct.\n\n| Priority | Issue | Location |\n|---|---|---|\n| P1 | Convert the percentage to a fraction <sub>(suggested fix)</sub> | [`e2e/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L16) |\n| P2 | Handle zero units before calculating the average | [`e2e/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L22) |\n| P2 | Sort prices ascending to return the cheapest item <sub>(suggested fix)</sub> | [`e2e/pricing.ts:26`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L26) |\n\n**Details** (click to expand)\n\n<details>\n<summary><b>P1</b> \u00b7 Convert the percentage to a fraction \u00b7 <code>e2e/pricing.ts:16</code></summary>\n\n[`e2e/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L16)\n\nFor a 1,000-cent subtotal and a 10% discount, this calculates a negative total that is clamped to zero instead of returning 900 cents. Divide the percentage by 100 before applying it.\n\n**Suggested fix**\n\n```\n  const discounted = subtotal - subtotal * (percent / 100);\n```\n\n</details>\n\n<details>\n<summary><b>P2</b> \u00b7 Handle zero units before calculating the average \u00b7 <code>e2e/pricing.ts:22</code></summary>\n\n[`e2e/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L22)\n\nAn empty array or a cart containing only zero-quantity items produces `0 / 0`, returning `NaN` rather than a usable price. Handle `units === 0` explicitly with a defined fallback or error.\n\n</details>\n\n<details>\n<summary><b>P2</b> \u00b7 Sort prices ascending to return the cheapest item \u00b7 <code>e2e/pricing.ts:26</code></summary>\n\n[`e2e/pricing.ts:26`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L26)\n\nFor items with different unit prices, the descending comparator puts the most expensive item first, so this function returns the opposite of its intended result.\n\n**Suggested fix**\n\n```\n  return [...items].sort((a, b) => a.unitPriceCents - b.unitPriceCents)[0];\n```\n\n</details>\n\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n",
+  "summary-file": "The patch introduces three pricing bugs and should not be considered correct."
+ },
+ "suggestions-review-with-history": {
+  "calls": [
+   [
+    "GET",
+    "/repos/o/r/issues/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/files?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/pulls/1/reviews",
+    {
+     "body": "<!-- codex-pr-review -->\n\n## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 70/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 3 issues to address (1 P1, 2 P2)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| 2 P2 findings | -10 |\n| **Health** | **70 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nThe patch introduces three pricing bugs and should not be considered correct.\n\n|  | Priority | Issue | Location | Where |\n|---|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Convert the percentage to a fraction <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/still-open.svg\" width=\"16\" height=\"16\" alt=\"Reported again\"> <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/suggestion.svg\" width=\"16\" height=\"16\" alt=\"Suggested fix\"> | [`e2e/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L16) | <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/inline.svg\" width=\"16\" height=\"16\" alt=\"Commented inline on the diff\"> Inline |\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> | P2 | Handle zero units before calculating the average | [`e2e/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L22) | <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/outside.svg\" width=\"16\" height=\"16\" alt=\"Reported in the review body\"> Below |\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> | P2 | Sort prices ascending to return the cheapest item <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/suggestion.svg\" width=\"16\" height=\"16\" alt=\"Suggested fix\"> | [`e2e/pricing.ts:26`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L26) | <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/outside.svg\" width=\"16\" height=\"16\" alt=\"Reported in the review body\"> Below |\n\n**Details**\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> <b>P2</b> \u00b7 Handle zero units before calculating the average \u00b7 <code>e2e/pricing.ts:22</code></summary>\n\n[`e2e/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L22)\n\nAn empty array or a cart containing only zero-quantity items produces `0 / 0`, returning `NaN` rather than a usable price. Handle `units === 0` explicitly with a defined fallback or error.\n\n</details>\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> <b>P2</b> \u00b7 Sort prices ascending to return the cheapest item \u00b7 <code>e2e/pricing.ts:26</code></summary>\n\n[`e2e/pricing.ts:26`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L26)\n\nFor items with different unit prices, the descending comparator puts the most expensive item first, so this function returns the opposite of its intended result.\n\n**Suggested fix**\n\n```\n  return [...items].sort((a, b) => a.unitPriceCents - b.unitPriceCents)[0];\n```\n\n</details>\n\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n\n<!-- codex-pr-review-state {\"v\":1,\"sha\":\"0123456789abcdef0123456789abcdef01234567\",\"findings\":[{\"fp\":\"68ddb89b976c\",\"pri\":1,\"path\":\"e2e/pricing.ts\",\"line\":16,\"title\":\"Convert the percentage to a fraction\"},{\"fp\":\"fde7d65b3506\",\"pri\":2,\"path\":\"e2e/pricing.ts\",\"line\":22,\"title\":\"Handle zero units before calculating the average\"},{\"fp\":\"000cb9887ad3\",\"pri\":2,\"path\":\"e2e/pricing.ts\",\"line\":26,\"title\":\"Sort prices ascending to return the cheapest item\"}],\"cfg\":\"75e5557d43f1\",\"vd\":\"changes-requested\",\"hs\":70} -->",
+     "comments": [
+      {
+       "body": "<img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> **P1 \u00b7 Convert the percentage to a fraction**\n\nFor a 1,000-cent subtotal and a 10% discount, this calculates a negative total that is clamped to zero instead of returning 900 cents. Divide the percentage by 100 before applying it.\n\n```suggestion\n  const discounted = subtotal - subtotal * (percent / 100);\n```\n\n<sub>Codex review \u00b7 [`e2e/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L16)</sub>\n<!-- codex-pr-review-finding 68ddb89b976c -->\n<!-- codex-pr-review -->",
+       "line": 16,
+       "path": "e2e/pricing.ts",
+       "side": "RIGHT"
+      }
+     ],
+     "commit_id": "0123456789abcdef0123456789abcdef01234567",
+     "event": "REQUEST_CHANGES"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/labels",
+    {
+     "color": "d93f0b",
+     "description": "Codex review: changes requested",
+     "name": "codex: changes-requested"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/issues/1/labels",
+    {
+     "labels": [
+      "codex: changes-requested"
+     ]
+    },
+    null
+   ]
+  ],
+  "code": 0,
+  "findings-file": "[\n  {\n    \"priority\": 1,\n    \"title\": \"Convert the percentage to a fraction\",\n    \"path\": \"e2e/pricing.ts\",\n    \"start\": 16,\n    \"end\": 16,\n    \"body\": \"For a 1,000-cent subtotal and a 10% discount, this calculates a negative total that is clamped to zero instead of returning 900 cents. Divide the percentage by 100 before applying it.\",\n    \"suggestion\": \"  const discounted = subtotal - subtotal * (percent / 100);\",\n    \"fingerprint\": \"68ddb89b976c\"\n  },\n  {\n    \"priority\": 2,\n    \"title\": \"Handle zero units before calculating the average\",\n    \"path\": \"e2e/pricing.ts\",\n    \"start\": 22,\n    \"end\": 22,\n    \"body\": \"An empty array or a cart containing only zero-quantity items produces `0 / 0`, returning `NaN` rather than a usable price. Handle `units === 0` explicitly with a defined fallback or error.\",\n    \"suggestion\": \"\",\n    \"fingerprint\": \"fde7d65b3506\"\n  },\n  {\n    \"priority\": 2,\n    \"title\": \"Sort prices ascending to return the cheapest item\",\n    \"path\": \"e2e/pricing.ts\",\n    \"start\": 26,\n    \"end\": 26,\n    \"body\": \"For items with different unit prices, the descending comparator puts the most expensive item first, so this function returns the opposite of its intended result.\",\n    \"suggestion\": \"  return [...items].sort((a, b) => a.unitPriceCents - b.unitPriceCents)[0];\",\n    \"fingerprint\": \"000cb9887ad3\"\n  }\n]",
+  "health-file": "{\"verdict\": \"changes-requested\", \"score\": 70, \"confidence\": \"high\", \"reason\": \"one pass over the whole diff\", \"deductions\": [[\"1 P1 finding\", 20], [\"2 P2 findings\", 10]], \"capped\": false, \"previous-score\": null, \"previous-verdict\": \"\"}",
+  "outputs": "findings-count=3\nhighest-priority=P1\nfindings-file=$TMP/codex-review-findings.json\nfiltered-count=0\nresolved-count=0\npath-filtered-count=0\nverdict=changes-requested\nhealth-score=70\nconfidence=high\nhealth-trend=\nposted=true\nlabel=codex: changes-requested\n",
+  "stdout": "Parsed 3 finding(s); 3 at P3 or above.\nSince fedcba9: 0 resolved, 1 still open, 0 not re-checked.\nVerdict: Changes requested \u00b7 Health 70/100 \u00b7 Confidence: high (one pass over the whole diff)\nHid 0 earlier Codex comment(s).\nPosted review (REQUEST_CHANGES): 3 issues, 1 inline.\nLabelled `codex: changes-requested`.\n",
+  "step-summary": "## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 70/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 3 issues to address (1 P1, 2 P2)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| 2 P2 findings | -10 |\n| **Health** | **70 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nThe patch introduces three pricing bugs and should not be considered correct.\n\n|  | Priority | Issue | Location |\n|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Convert the percentage to a fraction <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/still-open.svg\" width=\"16\" height=\"16\" alt=\"Reported again\"> <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/suggestion.svg\" width=\"16\" height=\"16\" alt=\"Suggested fix\"> | [`e2e/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L16) |\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> | P2 | Handle zero units before calculating the average | [`e2e/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L22) |\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> | P2 | Sort prices ascending to return the cheapest item <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/suggestion.svg\" width=\"16\" height=\"16\" alt=\"Suggested fix\"> | [`e2e/pricing.ts:26`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L26) |\n\n**Details** (click to expand)\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> <b>P1</b> \u00b7 Convert the percentage to a fraction \u00b7 <code>e2e/pricing.ts:16</code></summary>\n\n[`e2e/pricing.ts:16`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L16)\n\nFor a 1,000-cent subtotal and a 10% discount, this calculates a negative total that is clamped to zero instead of returning 900 cents. Divide the percentage by 100 before applying it.\n\n**Suggested fix**\n\n```\n  const discounted = subtotal - subtotal * (percent / 100);\n```\n\n</details>\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> <b>P2</b> \u00b7 Handle zero units before calculating the average \u00b7 <code>e2e/pricing.ts:22</code></summary>\n\n[`e2e/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L22)\n\nAn empty array or a cart containing only zero-quantity items produces `0 / 0`, returning `NaN` rather than a usable price. Handle `units === 0` explicitly with a defined fallback or error.\n\n</details>\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> <b>P2</b> \u00b7 Sort prices ascending to return the cheapest item \u00b7 <code>e2e/pricing.ts:26</code></summary>\n\n[`e2e/pricing.ts:26`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/e2e/pricing.ts#L26)\n\nFor items with different unit prices, the descending comparator puts the most expensive item first, so this function returns the opposite of its intended result.\n\n**Suggested fix**\n\n```\n  return [...items].sort((a, b) => a.unitPriceCents - b.unitPriceCents)[0];\n```\n\n</details>\n\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n",
+  "summary-file": "The patch introduces three pricing bugs and should not be considered correct."
+ },
+ "two-findings-none-fail-on-p1": {
+  "calls": [],
+  "code": 1,
+  "findings-file": "[\n  {\n    \"priority\": 1,\n    \"title\": \"Convert the percentage to a fraction before applying it\",\n    \"path\": \"src/pricing.ts\",\n    \"start\": 15,\n    \"end\": 15,\n    \"body\": \"For a 1,000-cent subtotal and `percent = 10`, this returns 0 instead of 900. Because the documented input range is 0\\u2013100, divide `percent` by 100 before multiplying; otherwise every discount of 1% or more makes a positive subtotal free.\",\n    \"suggestion\": \"\",\n    \"fingerprint\": \"ae26dae68cef\"\n  },\n  {\n    \"priority\": 2,\n    \"title\": \"Handle zero units before calculating the average\",\n    \"path\": \"src/pricing.ts\",\n    \"start\": 22,\n    \"end\": 22,\n    \"body\": \"For an empty cart, or a cart containing only zero-quantity items, both the subtotal and unit count are zero, so this returns `NaN`. Handle `units === 0` explicitly with a defined fallback or error rather than allowing an invalid price to propagate.\",\n    \"suggestion\": \"\",\n    \"fingerprint\": \"a5bec24dd1a7\"\n  }\n]",
+  "health-file": "{\"verdict\": \"changes-requested\", \"score\": 75, \"confidence\": \"high\", \"reason\": \"one pass over the whole diff\", \"deductions\": [[\"1 P1 finding\", 20], [\"1 P2 finding\", 5]], \"capped\": false, \"previous-score\": null, \"previous-verdict\": \"\"}",
+  "outputs": "findings-count=2\nhighest-priority=P1\nfindings-file=$TMP/codex-review-findings.json\nfiltered-count=0\nresolved-count=0\npath-filtered-count=0\nverdict=changes-requested\nhealth-score=75\nconfidence=high\nhealth-trend=\n",
+  "stdout": "Parsed 2 finding(s); 2 at P3 or above.\nVerdict: Changes requested \u00b7 Health 75/100 \u00b7 Confidence: high (one pass over the whole diff)\n::error::Codex found P1 issues (fail-on-priority is P1).\n",
+  "step-summary": "## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 75/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 2 issues to address (1 P1, 1 P2)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| 1 P2 finding | -5 |\n| **Health** | **75 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nThe discount calculation uses the wrong percentage scale, and the average calculation returns NaN for empty carts.\n\n|  | Priority | Issue | Location |\n|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Convert the percentage to a fraction before applying it | [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15) |\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> | P2 | Handle zero units before calculating the average | [`src/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L22) |\n\n**Details** (click to expand)\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> <b>P1</b> \u00b7 Convert the percentage to a fraction before applying it \u00b7 <code>src/pricing.ts:15</code></summary>\n\n[`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15)\n\nFor a 1,000-cent subtotal and `percent = 10`, this returns 0 instead of 900. Because the documented input range is 0\u2013100, divide `percent` by 100 before multiplying; otherwise every discount of 1% or more makes a positive subtotal free.\n\n</details>\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> <b>P2</b> \u00b7 Handle zero units before calculating the average \u00b7 <code>src/pricing.ts:22</code></summary>\n\n[`src/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L22)\n\nFor an empty cart, or a cart containing only zero-quantity items, both the subtotal and unit count are zero, so this returns `NaN`. Handle `units === 0` explicitly with a defined fallback or error rather than allowing an invalid price to propagate.\n\n</details>\n\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n",
+  "summary-file": "The discount calculation uses the wrong percentage scale, and the average calculation returns NaN for empty carts."
+ },
+ "two-findings-review": {
+  "calls": [
+   [
+    "GET",
+    "/repos/o/r/issues/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/files?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/pulls/1/reviews",
+    {
+     "body": "<!-- codex-pr-review -->\n\n## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 75/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 2 issues to address (1 P1, 1 P2)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| 1 P2 finding | -5 |\n| **Health** | **75 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nThe discount calculation uses the wrong percentage scale, and the average calculation returns NaN for empty carts.\n\n|  | Priority | Issue | Location | Where |\n|---|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Convert the percentage to a fraction before applying it | [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15) | <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/inline.svg\" width=\"16\" height=\"16\" alt=\"Commented inline on the diff\"> Inline |\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> | P2 | Handle zero units before calculating the average | [`src/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L22) | <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/inline.svg\" width=\"16\" height=\"16\" alt=\"Commented inline on the diff\"> Inline |\n\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n\n<!-- codex-pr-review-state {\"v\":1,\"sha\":\"0123456789abcdef0123456789abcdef01234567\",\"findings\":[{\"fp\":\"ae26dae68cef\",\"pri\":1,\"path\":\"src/pricing.ts\",\"line\":15,\"title\":\"Convert the percentage to a fraction before applying it\"},{\"fp\":\"a5bec24dd1a7\",\"pri\":2,\"path\":\"src/pricing.ts\",\"line\":22,\"title\":\"Handle zero units before calculating the average\"}],\"cfg\":\"75e5557d43f1\",\"vd\":\"changes-requested\",\"hs\":75} -->",
+     "comments": [
+      {
+       "body": "<img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> **P1 \u00b7 Convert the percentage to a fraction before applying it**\n\nFor a 1,000-cent subtotal and `percent = 10`, this returns 0 instead of 900. Because the documented input range is 0\u2013100, divide `percent` by 100 before multiplying; otherwise every discount of 1% or more makes a positive subtotal free.\n\n<sub>Codex review \u00b7 [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15)</sub>\n<!-- codex-pr-review-finding ae26dae68cef -->\n<!-- codex-pr-review -->",
+       "line": 15,
+       "path": "src/pricing.ts",
+       "side": "RIGHT"
+      },
+      {
+       "body": "<img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> **P2 \u00b7 Handle zero units before calculating the average**\n\nFor an empty cart, or a cart containing only zero-quantity items, both the subtotal and unit count are zero, so this returns `NaN`. Handle `units === 0` explicitly with a defined fallback or error rather than allowing an invalid price to propagate.\n\n<sub>Codex review \u00b7 [`src/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L22)</sub>\n<!-- codex-pr-review-finding a5bec24dd1a7 -->\n<!-- codex-pr-review -->",
+       "line": 22,
+       "path": "src/pricing.ts",
+       "side": "RIGHT"
+      }
+     ],
+     "commit_id": "0123456789abcdef0123456789abcdef01234567",
+     "event": "COMMENT"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/labels",
+    {
+     "color": "d93f0b",
+     "description": "Codex review: changes requested",
+     "name": "codex: changes-requested"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/issues/1/labels",
+    {
+     "labels": [
+      "codex: changes-requested"
+     ]
+    },
+    null
+   ]
+  ],
+  "code": 0,
+  "findings-file": "[\n  {\n    \"priority\": 1,\n    \"title\": \"Convert the percentage to a fraction before applying it\",\n    \"path\": \"src/pricing.ts\",\n    \"start\": 15,\n    \"end\": 15,\n    \"body\": \"For a 1,000-cent subtotal and `percent = 10`, this returns 0 instead of 900. Because the documented input range is 0\\u2013100, divide `percent` by 100 before multiplying; otherwise every discount of 1% or more makes a positive subtotal free.\",\n    \"suggestion\": \"\",\n    \"fingerprint\": \"ae26dae68cef\"\n  },\n  {\n    \"priority\": 2,\n    \"title\": \"Handle zero units before calculating the average\",\n    \"path\": \"src/pricing.ts\",\n    \"start\": 22,\n    \"end\": 22,\n    \"body\": \"For an empty cart, or a cart containing only zero-quantity items, both the subtotal and unit count are zero, so this returns `NaN`. Handle `units === 0` explicitly with a defined fallback or error rather than allowing an invalid price to propagate.\",\n    \"suggestion\": \"\",\n    \"fingerprint\": \"a5bec24dd1a7\"\n  }\n]",
+  "health-file": "{\"verdict\": \"changes-requested\", \"score\": 75, \"confidence\": \"high\", \"reason\": \"one pass over the whole diff\", \"deductions\": [[\"1 P1 finding\", 20], [\"1 P2 finding\", 5]], \"capped\": false, \"previous-score\": null, \"previous-verdict\": \"\"}",
+  "outputs": "findings-count=2\nhighest-priority=P1\nfindings-file=$TMP/codex-review-findings.json\nfiltered-count=0\nresolved-count=0\npath-filtered-count=0\nverdict=changes-requested\nhealth-score=75\nconfidence=high\nhealth-trend=\nposted=true\nlabel=codex: changes-requested\n",
+  "stdout": "Parsed 2 finding(s); 2 at P3 or above.\nVerdict: Changes requested \u00b7 Health 75/100 \u00b7 Confidence: high (one pass over the whole diff)\nHid 0 earlier Codex comment(s).\nPosted review (COMMENT): 2 issues, 2 inline.\nLabelled `codex: changes-requested`.\n",
+  "step-summary": "## Codex review\n\n> [!WARNING]\n> **Changes requested** \u00b7 Health 75/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> 2 issues to address (1 P1, 1 P2)\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| 1 P1 finding | -20 |\n| 1 P2 finding | -5 |\n| **Health** | **75 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nThe discount calculation uses the wrong percentage scale, and the average calculation returns NaN for empty carts.\n\n|  | Priority | Issue | Location |\n|---|---|---|---|\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> | P1 | Convert the percentage to a fraction before applying it | [`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15) |\n| <img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> | P2 | Handle zero units before calculating the average | [`src/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L22) |\n\n**Details** (click to expand)\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p1.svg\" width=\"16\" height=\"16\" alt=\"High\"> <b>P1</b> \u00b7 Convert the percentage to a fraction before applying it \u00b7 <code>src/pricing.ts:15</code></summary>\n\n[`src/pricing.ts:15`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L15)\n\nFor a 1,000-cent subtotal and `percent = 10`, this returns 0 instead of 900. Because the documented input range is 0\u2013100, divide `percent` by 100 before multiplying; otherwise every discount of 1% or more makes a positive subtotal free.\n\n</details>\n\n<details>\n<summary><img src=\"https://cdn.jsdelivr.net/gh/piyush-gambhir/codex-pr-review@v1.3.0/icons/priority-p2.svg\" width=\"16\" height=\"16\" alt=\"Medium\"> <b>P2</b> \u00b7 Handle zero units before calculating the average \u00b7 <code>src/pricing.ts:22</code></summary>\n\n[`src/pricing.ts:22`](https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/src/pricing.ts#L22)\n\nFor an empty cart, or a cart containing only zero-quantity items, both the subtotal and unit count are zero, so this returns `NaN`. Handle `units === 0` explicitly with a defined fallback or error rather than allowing an invalid price to propagate.\n\n</details>\n\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n",
+  "summary-file": "The discount calculation uses the wrong percentage scale, and the average calculation returns NaN for empty carts."
+ },
+ "unparsable-findings": {
+  "calls": [
+   [
+    "GET",
+    "/repos/o/r/issues/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "GET",
+    "/repos/o/r/pulls/1/comments?per_page=100&page=1",
+    null,
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/issues/1/comments",
+    {
+     "body": "<!-- codex-pr-review -->\n\n## Codex review\n\n> [!TIP]\n> **Ready to merge** \u00b7 Health 100/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> No issues found.\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| **Health** | **100 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nSome summary.\n\nFull review comments:\n\n- P1 broken line without a location\n  Body.\n\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n\n<!-- codex-pr-review-state {\"v\":1,\"sha\":\"0123456789abcdef0123456789abcdef01234567\",\"findings\":[],\"cfg\":\"75e5557d43f1\",\"vd\":\"ready\",\"hs\":100} -->"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/labels",
+    {
+     "color": "0e8a16",
+     "description": "Codex review: ready to merge",
+     "name": "codex: ready"
+    },
+    null
+   ],
+   [
+    "POST",
+    "/repos/o/r/issues/1/labels",
+    {
+     "labels": [
+      "codex: ready"
+     ]
+    },
+    null
+   ]
+  ],
+  "code": 0,
+  "findings-file": "[]",
+  "health-file": "{\"verdict\": \"ready\", \"score\": 100, \"confidence\": \"high\", \"reason\": \"one pass over the whole diff\", \"deductions\": [], \"capped\": false, \"previous-score\": null, \"previous-verdict\": \"\"}",
+  "outputs": "findings-count=0\nhighest-priority=\nfindings-file=$TMP/codex-review-findings.json\nfiltered-count=0\nresolved-count=0\npath-filtered-count=0\nverdict=ready\nhealth-score=100\nconfidence=high\nhealth-trend=\nposted=true\nlabel=codex: ready\n",
+  "stdout": "Parsed 0 finding(s); 0 at P3 or above.\nVerdict: Ready to merge \u00b7 Health 100/100 \u00b7 Confidence: high (one pass over the whole diff)\nHid 0 earlier Codex comment(s).\nPosted comment with 0 findings.\nLabelled `codex: ready`.\n",
+  "step-summary": "## Codex review\n\n> [!TIP]\n> **Ready to merge** \u00b7 Health 100/100 \u00b7 Confidence: high (one pass over the whole diff)\n>\n> No issues found.\n\n<details>\n<summary><b>Why this score</b></summary>\n\n| Signal | Effect |\n|---|---|\n| Starting score | 100 |\n| **Health** | **100 / 100** |\n\n<sub>Per finding: P0 -40, P1 -20, P2 -5, P3 -1, capped at -80, -60, -15 and -5 in total, so a pile of nits never outranks one real bug. Pull request signals: failing checks -10, merge conflicts -10, draft -5. Findings the last review reported and this pass did not re-check still count.</sub>\n\n</details>\n\nSome summary.\n\nFull review comments:\n\n- P1 broken line without a location\n  Body.\n\n<sub>Reviewed [`0123456`](https://github.com/o/r/commit/0123456789abcdef0123456789abcdef01234567) against `main` \u00b7 `gpt-6.1-sol` \u00b7 medium effort \u00b7 [View run](https://github.com/o/r/actions/runs/7)</sub>\n",
+  "summary-file": "Some summary.\n\nFull review comments:\n\n- P1 broken line without a location\n  Body."
+ }
+}
