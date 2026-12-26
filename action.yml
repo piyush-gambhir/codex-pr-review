@@ -538,7 +538,7 @@ runs:
     - name: Assume the Bedrock role (OIDC)
       id: aws
       if: steps.guard.outputs.skip != 'true' && steps.rereview.outputs.skipped != 'true' && inputs.provider == 'bedrock'
-      uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5
+      uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739
       with:
         role-to-assume: ${{ inputs.aws-role-to-assume }}
         aws-region: ${{ inputs.aws-region }}
