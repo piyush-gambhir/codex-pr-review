@@ -1,0 +1,12 @@
+{
+  "name": "codex-pr-review-workspace",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "web:build": "node apps/web/build.mjs",
+    "web:dev": "npm --prefix apps/web run dev",
+    "web:check": "node --check apps/web/public/site.js && node apps/web/build.mjs"
+  }
+}
