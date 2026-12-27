@@ -631,3 +631,10 @@ FULL=1 SHARD_LINES=10 GH_TOKEN=$(gh auth token) scripts/dev/e2e_local.sh <owner/
 ## License
 
 [MIT](LICENSE)
+
+## Website workspace
+
+The product site lives in [`apps/web`](apps/web). From the repository root, run
+`make web-dev` for a local preview on port 3000 (Python 3 and npm), or
+`make web-check` to check the scripts and links and build the static site in
+`apps/web/.output` with Node.js. The website has no runtime dependencies.
